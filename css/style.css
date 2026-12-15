@@ -196,7 +196,7 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
 .project:hover, .project:focus-within { border-color: #aebcea; }
 .project img { width: 100%; border-radius: .5rem; background: var(--tint); }
 .project .eyebrow { margin: 1.3rem .4rem .45rem; font-size: .73rem; }
-.project :is(h2, h4) { margin: 0 .4rem .6rem; font-size: 1.24rem; line-height: 1.25; color: var(--ink); letter-spacing: -.03em; }
+.project h4 { margin: 0 .4rem .6rem; font-size: 1.24rem; line-height: 1.25; color: var(--ink); letter-spacing: -.03em; }
 .project p:not(.eyebrow) { font-size: .95rem; margin: 0 .4rem 1rem; }
 .project :is(sub, sup) { line-height: 0; }
 .project .links { margin: auto .4rem 0; font-size: .86rem; gap: .3rem 1.2rem; }
@@ -243,10 +243,8 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
 .courses { list-style: none; padding: 0; }
 .courses li { display: grid; grid-template-columns: 10rem auto; }
 .courses li + li { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.5rem; }
-.course-link { color: var(--blue); font-size: .9rem; padding-top: .55rem; margin-right: 1.25rem; }
+.course-link { color: var(--blue); font-size: .9rem; padding-top: .55rem; }
 .course-link:hover { text-decoration: underline; text-underline-offset: .25rem; }
-.archive { padding-top: clamp(2.8rem, 6vw, 5rem); }
-.archive h1 { margin: .8rem 0 2.4rem; font-size: clamp(2.1rem, 5vw, 3.6rem); text-wrap: balance; }
 .site-footer {
   justify-content: space-between;
   margin-top: 5rem;
@@ -285,16 +283,17 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
   .sections { order: 1; width: 100%; justify-content: space-between; gap: .25rem; }
   .contact { padding: .38rem .62rem; font-size: .84rem; }
   .theme-toggle { width: 2.25rem; height: 2.25rem; }
-  .intro { grid-template-columns: 1fr; gap: 1.6rem; padding-block: 2.7rem 2.3rem; }
+  .intro { display: block; padding-block: 2.1rem; }
   .intro h1 { font-size: clamp(2.6rem, 12.3vw, 4.6rem); margin-block: .8rem; }
   .intro .eyebrow { font-size: .74rem; }
   .intro .lead { font-size: 1.04rem; }
-  .orbit { width: min(82%, 21rem); justify-self: center; }
+  .orbit { display: none; }
   .social { font-size: .875rem; margin-top: 1.25rem; }
   .section-heading { gap: .85rem; margin-bottom: 1.2rem; }
   .section-heading > span { font-size: .7rem; letter-spacing: .03em; }
   .highlight { padding: .85rem; }
   .description h3 { font-size: 1.6rem; }
+  #kcpr h3 { font-size: clamp(1.35rem, 6.15vw, 1.6rem); }
   .description p:not(.eyebrow) { font-size: .96rem; }
   .links { font-size: .86rem; gap: .55rem 1rem; }
   .links .button { padding-inline: .85rem; }
@@ -308,6 +307,14 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
   .courses li { gap: .6rem; }
   main > section + section:not(#projects), .site-footer { margin-top: 3.25rem; }
   .site-footer { font-size: .8rem; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .intro { padding-block: 1.25rem; }
+  .intro h1 { margin-block: .6rem; }
+  .social { row-gap: .125rem; margin-top: .75rem; }
+  .section-heading { margin-bottom: .8rem; }
+  #kcpr { row-gap: .8rem; }
+  #kcpr h3 { margin-top: .35rem; }
 }
 @media (max-width: 470px) {
   .description .links { display: grid; grid-template-columns: 1fr 1fr; }
