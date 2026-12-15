@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predicting California Lawmakers | Carter Spreen</title>
+  <meta name="description" content="DATA 3301 / Lab 05 / Predicting California Lawmakers">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#lawmakers">Projects</a>
+    </nav>
+  </header>
+  <main class="container report">
+    <p class="eyebrow">DATA 3301 / Lab 05 / Model selection</p>
+    <h1>Predicting California Lawmakers</h1>
+    <figure>
+      <img src="../assets/thumbs/lawmakers.svg" alt="Cross-validated RMSE by number of neighbors. Minimum of 0.210 at 18 neighbors." width="480" height="248">
+    </figure>
+    <h2>Ideology</h2>
+    <p>Being especially good at predicting rows the model has trained on doesn't mean the model will also be especially good at predicting the testing rows. I would report the CV RMSE to someone who wants to predict a new lawmaker's ideology, because CV RMSE is evaluated on unseen rows.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">CV RMSE</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Linear regression, 41 organizations</th><td>0.2543</td></tr>
+          <tr><th scope="row">KNN, 41 organizations</th><td>0.2088</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Party alone is a pretty good predictor of ideology, but it's binary, so it can't express a lot of gradation in ideology. It can't express any of the nuance that comes from alignment with various organizations and their political issues.</p>
+    <h2>Speaking time</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">CV RMSE (minutes)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mean</th><td>176.93</td></tr>
+          <tr><th scope="row">Linear regression</th><td>214.46</td></tr>
+          <tr><th scope="row">Tuned KNN</th><td>154.64</td></tr>
+          <tr><th scope="row">Chamber and party</th><td>151.80</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The alignments aren't good at predicting how long a lawmaker talks.</p>
+    <h2>Ideology test set</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">KNN</th><th scope="col">Test RMSE</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Best pair</th><td>0.2343</td></tr>
+          <tr><th scope="row">All 41 organizations</th><td>0.1946</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>What's interesting is that the 41-orgs model won the lockbox comparison even though it lost the CV comparison to the best pair model.</p>
+    <p class="source">Digital Democracy · California Legislature</p>
+    <div class="links">
+      <a class="button" href="../notebooks/lawmakers.html">Notebook <span aria-hidden="true">→</span></a>
+      <a href="../index.html#lawmakers">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

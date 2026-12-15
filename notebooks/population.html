@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World population · Notebook | Carter Spreen</title>
+  <meta name="description" content="DATA 3301 / Lab 01 / World population">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#population">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">DATA 3301 / Lab 01 / Notebook excerpts</p>
+    <h1>World population</h1>
+    <a class="inline" href="../labs/population.html">Analysis <span aria-hidden="true">→</span></a>
+    <h2>Population by continent</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>worldDf.groupby(<span class="string">'Continent'</span>)[<span class="string">'2020 Population'</span>].mean()[<span class="string">'Africa'</span>]</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">np.float64(23871435.263157893)</pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>worldDf.groupby(<span class="string">"Continent"</span>)[<span class="string">'Density'</span>].mean().sort_values(ascending=<span class="keyword">False</span>)</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">Continent
+Asia             1025.024136
+Europe            663.324742
+North America     272.761758
+Oceania           132.543065
+Africa            125.047646
+South America      20.971979
+Name: Density, dtype: float64</pre>
+    </div>
+    <h2>Country names and index scores</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>africaCountries = worldDf[worldDf[<span class="string">"Continent"</span>] == <span class="string">"Africa"</span>][[<span class="string">"Country"</span>, <span class="string">"Capital"</span>]]
+noData = africaCountries[~africaCountries[<span class="string">"Country"</span>].isin(corrDf[<span class="string">"country"</span>])]
+noData.sort_values(<span class="string">"Country"</span>)</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">                   Country      Capital
+55                DR Congo     Kinshasa
+130                Mayotte    Mamoudzou
+169                Reunion  Saint-Denis
+181  Sao Tome and Principe     São Tomé
+230         Western Sahara     El Aaiún</pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>usa2021 = corrDf[corrDf[<span class="string">"country"</span>] == <span class="string">"United States"</span>][<span class="string">"2021"</span>].iloc[0]
+corrDf[(corrDf[<span class="string">'2021'</span>] == usa2021) &amp; (corrDf[<span class="string">'country'</span>] != <span class="string">"United States"</span>)][[<span class="string">"country"</span>, <span class="string">"2021"</span>]]</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">   country  2021
+24   Chile    67</pre>
+    </div>
+    <h2>World population share</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>worldDf[worldDf[<span class="string">"World Population Percentage"</span>] &gt; 0.02][<span class="string">"World Population Percentage"</span>].sum()</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">np.float64(99.57)</pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>worldDf[worldDf[<span class="string">"World Population Percentage"</span>] &gt; 0.02][<span class="string">'2022 Population'</span>].sum() / worldDf[<span class="string">'2022 Population'</span>].sum()</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">np.float64(0.9960614104857507)</pre>
+    </div>
+    <p class="source">World Population Dataset · Global Corruption Index</p>
+    <div class="links">
+      <a class="button" href="../labs/population.html">Analysis <span aria-hidden="true">→</span></a>
+      <a href="../index.html#population">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

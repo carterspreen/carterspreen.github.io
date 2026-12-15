@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titanic survival · Notebook | Carter Spreen</title>
+  <meta name="description" content="DATA 3301 / Lab 07 / Titanic survival">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#titanic">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">DATA 3301 / Lab 07 / Notebook excerpts</p>
+    <h1>Titanic survival</h1>
+    <a class="inline" href="../labs/titanic.html">Analysis <span aria-hidden="true">→</span></a>
+    <h2>Baseline</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>count = y_train.value_counts()
+share = y_train.value_counts(normalize=<span class="keyword">True</span>)
+
+display(pd.DataFrame({<span class="string">'count'</span>: count, <span class="string">'share'</span>: share}))
+
+dummy = DummyClassifier().fit(X_train, y_train)
+dummy_acc = dummy.score(X_test, y_test)
+print(<span class="string">f"Dummy test set accuracy: {</span>dummy_acc<span class="string">}"</span>)</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">          count     share
+outcome
+died        318  0.595506
+survived    216  0.404494
+Dummy test set accuracy: 0.5955056179775281</pre>
+    </div>
+    <h2>Accuracy by depth</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>results = []
+<span class="keyword">for</span> max_depth in range(1,11):
+    tree = make_pipeline(prep(), DecisionTreeClassifier(max_depth=max_depth, random_state=0))
+    cv = cross_val_score(tree, X_train, y_train, cv=folds).mean()
+    tree.fit(X_train, y_train)
+    score = tree.score(X_train, y_train)
+    results.append((max_depth, score, cv))
+
+tree_df = pd.DataFrame(results, columns=[<span class="string">'max_depth'</span>, <span class="string">'Training set accuracy'</span>, <span class="string">'CV accuracy'</span>], index=[<span class="string">''</span>]*10)
+tree_df</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">  max_depth  Training set accuracy  CV accuracy
+          1               0.765918     0.765950
+          2               0.782772     0.782790
+          3               0.803371     0.780973
+          4               0.825843     0.762229
+          5               0.842697     0.795891
+          6               0.850187     0.773426
+          7               0.874532     0.782737
+          8               0.891386     0.784606
+          9               0.908240     0.778963
+         10               0.919476     0.754611</pre>
+    </div>
+    <h2>Grid search and test set</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>search = GridSearchCV(make_pipeline(prep(), DecisionTreeClassifier(random_state=0)),
+                      param_grid={<span class="string">"decisiontreeclassifier__max_depth"</span>: [2, 3, 4, 5, 6, 8, <span class="keyword">None</span>],
+                                  <span class="string">"decisiontreeclassifier__min_samples_leaf"</span>: [1, 5, 10, 20]},
+                      scoring=<span class="string">"accuracy"</span>, cv=folds)
+
+search.fit(X_train, y_train)
+results = search.best_params_
+results[<span class="string">"best accuracy"</span>] = search.best_score_
+pd.DataFrame([results], index=[<span class="string">''</span>])</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">  decisiontreeclassifier__max_depth  decisiontreeclassifier__min_samples_leaf  \
+                                  5                                         1
+
+  best accuracy
+       0.795891</pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>pred = search.predict(X_test)
+display(pd.crosstab(y_test, pred, rownames=[<span class="string">'Actual'</span>], colnames=[<span class="string">'Predicted'</span>]))
+print(<span class="string">f"Test set accuracy: {</span>accuracy_score(y_test, pred)<span class="string">}"</span>)</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">Predicted  died  survived
+Actual
+died        103         3
+survived     21        51
+Test set accuracy: 0.8651685393258427</pre>
+    </div>
+    <h2>Random forest</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>tree = make_pipeline(
+    prep(),
+    DecisionTreeClassifier(random_state=0)
+)
+
+forest = make_pipeline(
+    prep(),
+    RandomForestClassifier(n_estimators=200, random_state=0)
+)
+
+best_depth = search.best_params_[<span class="string">"decisiontreeclassifier__max_depth"</span>]
+
+tuned_tree = make_pipeline(
+    prep(),
+    DecisionTreeClassifier(random_state=0, max_depth=best_depth)
+)
+
+tuned_forest = make_pipeline(
+    prep(),
+    RandomForestClassifier(n_estimators=200, random_state=0, max_depth=best_depth)
+)
+
+tree_cv = cross_val_score(tree, X_train, y_train, cv=folds, scoring=<span class="string">"accuracy"</span>)
+forest_cv = cross_val_score(forest, X_train, y_train, cv=folds, scoring=<span class="string">"accuracy"</span>)
+tuned_tree_cv = cross_val_score(tuned_tree, X_train, y_train, cv=folds, scoring=<span class="string">"accuracy"</span>)
+tuned_forest_cv = cross_val_score(tuned_forest, X_train, y_train, cv=folds, scoring=<span class="string">"accuracy"</span>)
+
+display(pd.DataFrame([
+    (<span class="string">"tree, no depth limit"</span>, tree_cv.mean()),
+    (<span class="string">"forest, no depth limit"</span>, forest_cv.mean()),
+    (<span class="string">"tuned tree (max_depth=5)"</span>, tuned_tree_cv.mean()),
+    (<span class="string">"tuned forest (max_depth=5)"</span>, tuned_forest_cv.mean())
+], columns=[<span class="string">'method'</span>, <span class="string">'accuracy'</span>], index=[<span class="string">''</span>]*4))
+
+tuned_forest.fit(X_train, y_train)
+num_trees = len(tuned_forest[-1].estimators_)
+
+print(<span class="string">f"Number of trees grown: {</span>num_trees<span class="string">}"</span>)</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">                      method  accuracy
+        tree, no depth limit  0.762229
+      forest, no depth limit  0.771539
+    tuned tree (max_depth=5)  0.795891
+  tuned forest (max_depth=5)  0.803403
+Number of trees grown: 200</pre>
+    </div>
+    <p class="source">Titanic · seaborn-data</p>
+    <div class="links">
+      <a class="button" href="../labs/titanic.html">Analysis <span aria-hidden="true">→</span></a>
+      <a href="../index.html#titanic">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

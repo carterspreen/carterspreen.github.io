@@ -3,284 +3,234 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Carter Spreen</title>
-  <meta name="description" content="[Computer Engineering + Physics student at Cal Poly SLO]">
+  <title>Carter Spreen | Computer Engineering &amp; Physics</title>
+  <meta name="description" content="Computer Engineering + Physics student at Cal Poly SLO">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-
-  <!-- =====================================================================
-       HOW TO USE THIS FILE
-       1. Replace everything in [square brackets] with your own text.
-       2. Replace every href="insert.link" with a real link.
-       3. Replace the placeholder images in assets/ with your own.
-       4. Delete any card or section you do not need. Copy a card to add one.
-       ===================================================================== -->
-
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="email" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M6 22h13V2H6a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3Zm-3-3a3 3 0 0 1 3-3h13M8 2v14"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.14c-3.2.7-3.87-1.35-3.87-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a10.91 10.91 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.12c0 .3.2.66.79.55A11.5 11.5 0 0 0 12 .8Z"/>
+    </symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.1 1h17.8A2.1 2.1 0 0 1 23 3.1v17.8a2.1 2.1 0 0 1-2.1 2.1H3.1A2.1 2.1 0 0 1 1 20.9V3.1A2.1 2.1 0 0 1 3.1 1ZM4.3 9.3v10.4h3.3V9.3zm1.65-5.2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM10 9.3v10.4h3.2v-5.2c0-1.35.27-2.64 1.95-2.64 1.65 0 1.68 1.51 1.68 2.73v5.11H20v-5.76c0-2.83-.61-4.98-3.87-4.98-1.57 0-2.6.86-3.02 1.66h-.04V9.3Z"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#projects">Skip to projects</a>
   <header class="site-header">
-    <div class="container">
-      <nav aria-label="Main">
-        <a class="site-title" href="#top">Carter Spreen</a>
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="#top">
+        <img src="assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <div class="sections">
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#courses">Courses</a>
-        <a href="https://github.com/carterspreen">GitHub</a>
-        <a href="https://www.linkedin.com/in/carter-spreen/">LinkedIn</a>
-   <!--     <a href="insert.link">Resume</a> -->
-      </nav>
-    </div>
+      </div>
+      <a class="contact" href="mailto:carter01@proton.me">Contact <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
   </header>
 
-  <main id="top" class="container">
-
-    <section class="intro" aria-label="About">
+  <main class="container">
+    <section class="intro" aria-labelledby="name">
       <div>
-        <p class="subtitle">CPE + Physics, Cal Poly</p>
-        <h1>Carter Spreen</h1>
-        <p class="lead">[One or two sentences about you.]</p>
-        <p>Email: <a href="mailto:you@example.edu">carter01@proton.me</a></p>
+        <p class="eyebrow">Cal Poly San Luis Obispo</p>
+        <h1 id="name">Carter Spreen</h1>
+        <p class="lead">Computer Engineering + Physics</p>
+        <div class="social">
+          <a href="https://github.com/carterspreen"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/carter-spreen/"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
+          <a href="mailto:carter01@proton.me"><svg aria-hidden="true"><use href="#email"/></svg>carter01@proton.me</a>
+        </div>
       </div>
-      <img src="assets/placeholder-photo.svg" alt="[Your Name]" width="180" height="180">
+      <img class="orbit" src="assets/orbit.svg" width="520" height="360" alt="Blue wireframe knot">
     </section>
 
-    <!-- ================================ PROJECTS ================================ -->
     <section id="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects</h2>
-
-      <!-- Highlight project: your final project goes here. -->
-      <article class="highlight">
-        <img src="assets/placeholder-screenshot.svg" alt="[Describe your screenshot]">
-        <div>
-          <span class="label">Highlight</span>
-          <h3>[Project title]</h3>
-          <p>[2 to 3 sentences about this project.]</p>
-          <ul class="tags"><li>[tool]</li><li>[tool]</li><li>[method]</li></ul>
+      <div class="section-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <span>Fall 2026</span>
+      </div>
+      <article class="highlight" id="adders">
+        <a class="schematic" href="labs/adder-architectures.pdf#page=9" aria-label="Sklansky adder schematics in the report, page 9">
+          <img src="assets/sklansky-rtl.png" alt="RTL schematic of the 32-bit Sklansky parallel-prefix adder" width="1944" height="875">
+          <span>Figure 11. Sklansky 32-bit adder RTL</span>
+        </a>
+        <div class="description">
+          <p class="eyebrow">CPE 5350 / Lab 2</p>
+          <h3>Adder Architecture Comparison</h3>
+          <p>This report compares behavioral, ripple-carry, and parallel-prefix architectures in terms of delay, area, and power usage. Results for 8, 16, 32, and 64-bit operand widths are included.</p>
+          <ul class="tags"><li>SystemVerilog</li><li>Vivado</li><li>Basys 3 FPGA</li></ul>
           <div class="links">
-            <a href="insert.link">Demo</a>
-            <a href="insert.link">Report</a>
-            <a href="insert.link">Code</a>
+            <a class="button" href="labs/adder-architectures.pdf">Report (PDF) <svg aria-hidden="true"><use href="#next"/></svg></a>
+            <a href="labs/adder-architectures.pdf#page=3">Results</a>
+            <a href="labs/adder-architectures.pdf#page=11">Source code</a>
           </div>
         </div>
       </article>
-
-      <h3>Other projects</h3>
+      <h3 class="subheading">DATA 3301 <span>Introduction to Data Science</span></h3>
       <div class="grid">
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="[Describe your image]">
-          <h3>Wrangling real-world tables</h3>
-          <p>[2 to 3 sentences about this project.]</p>
-          <ul class="tags"><li>pandas</li><li>joins</li><li>group by</li></ul>
-          <div class="spacer"></div>
+        <article class="project" id="population">
+          <a class="cover" href="labs/population.html"><img src="assets/thumbs/population.svg" alt="Mean population density by continent, from 21 people per km² in South America to 1,025 in Asia." width="480" height="248" loading="lazy"></a>
+          <p class="eyebrow">Lab 01 / Data wrangling</p>
+          <h4>World population</h4>
+          <p>Mean population density by continent (people/km²)</p>
           <div class="links">
-            <!-- Notebook: your exported DS02 to DS04 notebook (HTML). Full analysis: your Lab 1 write-up. -->
-            <a href="insert.link">Notebook</a>
-            <a href="insert.link">Full analysis</a>
+            <a href="labs/population.html" aria-label="Analysis for World population">Analysis <svg aria-hidden="true"><use href="#next"/></svg></a>
+            <a href="notebooks/population.html" aria-label="Notebook for World population"><svg aria-hidden="true"><use href="#book"/></svg>Notebook</a>
           </div>
         </article>
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="[Describe your image]">
-          <h3>Visualizing data</h3>
-          <p>[2 to 3 sentences about this project.]</p>
-          <ul class="tags"><li>Altair</li><li>visual design</li></ul>
-          <div class="spacer"></div>
+        <article class="project" id="shark-tank">
+          <a class="cover" href="labs/shark-tank.html"><img src="assets/thumbs/shark-tank.svg" alt="Funding rates by industry, from 23.1% for business services to 57.5% for fitness and sports." width="480" height="248" loading="lazy"></a>
+          <p class="eyebrow">Lab 02 / Visualization</p>
+          <h4>Shark Tank</h4>
+          <p>The highest valuation is Zipz with $25 million.</p>
           <div class="links">
-            <!-- Notebook: your exported DS06 notebook (HTML). Full analysis: your Lab 2 write-up. -->
-            <a href="insert.link">Notebook</a>
-            <a href="insert.link">Full analysis</a>
+            <a href="labs/shark-tank.html" aria-label="Analysis for Shark Tank">Analysis <svg aria-hidden="true"><use href="#next"/></svg></a>
+            <a href="notebooks/shark-tank.html" aria-label="Notebook for Shark Tank"><svg aria-hidden="true"><use href="#book"/></svg>Notebook</a>
           </div>
         </article>
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="[Describe your image]">
-          <h3>Distance and similarity</h3>
-          <p>[2 to 3 sentences about this project.]</p>
-          <ul class="tags"><li>distance metrics</li><li>scaling</li></ul>
-          <div class="spacer"></div>
+        <article class="project" id="auto-mpg">
+          <a class="cover" href="labs/auto-mpg.html"><img src="assets/thumbs/auto-mpg.svg" alt="Horsepower vs. fuel economy for 392 cars. Pearson correlation −0.778." width="480" height="248" loading="lazy"></a>
+          <p class="eyebrow">Lab 03 / Distance metrics</p>
+          <h4>Cars and Fuel Efficiency</h4>
+          <p>There is a strong negative correlation between MPG and HP.</p>
           <div class="links">
-            <!-- Notebook: your exported DS07 and DS08 notebook (HTML). Full analysis: your Lab 3 write-up. -->
-            <a href="insert.link">Notebook</a>
-            <a href="insert.link">Full analysis</a>
+            <a href="labs/auto-mpg.html" aria-label="Analysis for Cars and Fuel Efficiency">Analysis <svg aria-hidden="true"><use href="#next"/></svg></a>
+            <a href="notebooks/auto-mpg.html" aria-label="Notebook for Cars and Fuel Efficiency"><svg aria-hidden="true"><use href="#book"/></svg>Notebook</a>
           </div>
         </article>
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="[Describe your image]">
-          <h3>Text as data</h3>
-          <p>[2 to 3 sentences about this project.]</p>
-          <ul class="tags"><li>bag of words</li><li>TF-IDF</li></ul>
-          <div class="spacer"></div>
+        <article class="project" id="penguins">
+          <a class="cover" href="labs/penguins.html"><img src="assets/thumbs/penguins.svg" alt="Bill depth vs. body mass. The overall slope is negative and each species’ slope is positive." width="480" height="248" loading="lazy"></a>
+          <p class="eyebrow">Lab 04 / Linear regression</p>
+          <h4>Penguins of Palmer Station</h4>
+          <p>Adding "species" to the model changes the bill depth coefficient from -193.01 to 256.55.</p>
           <div class="links">
-            <!-- Notebook: your exported DS09 notebook (HTML). Full analysis: your Lab 3 write-up. -->
-            <a href="insert.link">Notebook</a>
-            <a href="insert.link">Full analysis</a>
+            <a href="labs/penguins.html" aria-label="Analysis for Penguins of Palmer Station">Analysis <svg aria-hidden="true"><use href="#next"/></svg></a>
+            <a href="notebooks/penguins.html" aria-label="Notebook for Penguins of Palmer Station"><svg aria-hidden="true"><use href="#book"/></svg>Notebook</a>
           </div>
         </article>
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="[Describe your image]">
-          <h3>Exploring linear regressions</h3>
-          <p>[2 to 3 sentences about this project.]</p>
-          <ul class="tags"><li>regression</li><li>one-hot encoding</li></ul>
-          <div class="spacer"></div>
+        <article class="project" id="lawmakers">
+          <a class="cover" href="labs/lawmakers.html"><img src="assets/thumbs/lawmakers.svg" alt="Cross-validated RMSE by number of neighbors. Minimum of 0.210 at 18 neighbors." width="480" height="248" loading="lazy"></a>
+          <p class="eyebrow">Lab 05 / Model selection</p>
+          <h4>Predicting California Lawmakers</h4>
+          <p>Party alone is a pretty good predictor of ideology, but it's binary, so it can't express a lot of gradation in ideology.</p>
           <div class="links">
-            <!-- Notebook: your exported DS11 and DS12 notebook (HTML). Full analysis: your Lab 4 write-up. -->
-            <a href="insert.link">Notebook</a>
-            <a href="insert.link">Full analysis</a>
+            <a href="labs/lawmakers.html" aria-label="Analysis for Predicting California Lawmakers">Analysis <svg aria-hidden="true"><use href="#next"/></svg></a>
+            <a href="notebooks/lawmakers.html" aria-label="Notebook for Predicting California Lawmakers"><svg aria-hidden="true"><use href="#book"/></svg>Notebook</a>
           </div>
         </article>
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="[Describe your image]">
-          <h3>Evaluating models</h3>
-          <p>[2 to 3 sentences about this project.]</p>
-          <ul class="tags"><li>train/test split</li><li>cross-validation</li></ul>
-          <div class="spacer"></div>
+        <article class="project" id="classification">
+          <a class="cover" href="labs/classification.html"><img src="assets/thumbs/classification.svg" alt="False positives and false negatives for probability thresholds from 0.2 through 0.5." width="480" height="248" loading="lazy"></a>
+          <p class="eyebrow">Lab 06 / Classification</p>
+          <h4>Screening for Heart Disease</h4>
+          <p>We should choose the threshold during training and validation, not during evaluation.</p>
           <div class="links">
-            <!-- Notebook: your exported DS13 notebook (HTML). Full analysis: your Lab 5 write-up. -->
-            <a href="insert.link">Notebook</a>
-            <a href="insert.link">Full analysis</a>
+            <a href="labs/classification.html" aria-label="Analysis for Screening for Heart Disease">Analysis <svg aria-hidden="true"><use href="#next"/></svg></a>
+            <a href="notebooks/classification.html" aria-label="Notebook for Screening for Heart Disease"><svg aria-hidden="true"><use href="#book"/></svg>Notebook</a>
           </div>
         </article>
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="[Describe your image]">
-          <h3>Tuning models with grid search</h3>
-          <p>[2 to 3 sentences about this project.]</p>
-          <ul class="tags"><li>pipelines</li><li>grid search</li></ul>
-          <div class="spacer"></div>
+        <article class="project" id="titanic">
+          <a class="cover" href="labs/titanic.html"><img src="assets/thumbs/titanic.svg" alt="Training and validation accuracy by tree depth. Validation accuracy peaks at depth five." width="480" height="248" loading="lazy"></a>
+          <p class="eyebrow">Lab 07 / Decision trees</p>
+          <h4>Titanic survival</h4>
+          <p>As the tree gets deeper, training set accuracy continues going up while CV accuracy goes down after a certain point. That is overfitting.</p>
           <div class="links">
-            <!-- Notebook: your exported DS14 and DS15 notebook (HTML). Full analysis: your Lab 5 write-up. -->
-            <a href="insert.link">Notebook</a>
-            <a href="insert.link">Full analysis</a>
+            <a href="labs/titanic.html" aria-label="Analysis for Titanic survival">Analysis <svg aria-hidden="true"><use href="#next"/></svg></a>
+            <a href="notebooks/titanic.html" aria-label="Notebook for Titanic survival"><svg aria-hidden="true"><use href="#book"/></svg>Notebook</a>
           </div>
         </article>
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="[Describe your image]">
-          <h3>Classifying with nearest neighbors</h3>
-          <p>[2 to 3 sentences about this project.]</p>
-          <ul class="tags"><li>KNN</li><li>precision and recall</li></ul>
-          <div class="spacer"></div>
+        <article class="project" id="spotify">
+          <a class="cover" href="labs/spotify.html"><img src="assets/thumbs/spotify.svg" alt="Track counts by cluster and playlist genre. All six genres appear in each cluster." width="480" height="248" loading="lazy"></a>
+          <p class="eyebrow">Lab 08 / K-means</p>
+          <h4>Spotify genre clustering</h4>
+          <p>The six clusters did not rediscover the six genres.</p>
           <div class="links">
-            <!-- Notebook: your exported DS16 notebook (HTML). Full analysis: your Lab 6 write-up. -->
-            <a href="insert.link">Notebook</a>
-            <a href="insert.link">Full analysis</a>
+            <a href="labs/spotify.html" aria-label="Analysis for Spotify genre clustering">Analysis <svg aria-hidden="true"><use href="#next"/></svg></a>
+            <a href="notebooks/spotify.html" aria-label="Notebook for Spotify genre clustering"><svg aria-hidden="true"><use href="#book"/></svg>Notebook</a>
           </div>
         </article>
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="[Describe your image]">
-          <h3>Logistic regression and SVMs</h3>
-          <p>[2 to 3 sentences about this project.]</p>
-          <ul class="tags"><li>logistic regression</li><li>SVM</li></ul>
-          <div class="spacer"></div>
+        <article class="project" id="text">
+          <a class="cover" href="labs/text.html"><img src="assets/thumbs/text.svg" alt="Cosine similarity to Fox in Socks with and without word pairs." width="480" height="248" loading="lazy"></a>
+          <p class="eyebrow">DS09 / Text analysis</p>
+          <h4>Dr. Seuss books</h4>
+          <p>Euclidean distance is heavily weighted by word count because it makes the vectors longer.</p>
           <div class="links">
-            <!-- Notebook: your exported DS17 notebook (HTML). Full analysis: your Lab 6 write-up. -->
-            <a href="insert.link">Notebook</a>
-            <a href="insert.link">Full analysis</a>
-          </div>
-        </article>
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="[Describe your image]">
-          <h3>Decision trees and random forests</h3>
-          <p>[2 to 3 sentences about this project.]</p>
-          <ul class="tags"><li>decision trees</li><li>random forests</li></ul>
-          <div class="spacer"></div>
-          <div class="links">
-            <!-- Notebook: your exported DS18 and the ensembles notebook notebook (HTML). Full analysis: your Lab 7 write-up. -->
-            <a href="insert.link">Notebook</a>
-            <a href="insert.link">Full analysis</a>
-          </div>
-        </article>
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="[Describe your image]">
-          <h3>Clustering with k-means</h3>
-          <p>[2 to 3 sentences about this project.]</p>
-          <ul class="tags"><li>k-means</li><li>silhouette</li></ul>
-          <div class="spacer"></div>
-          <div class="links">
-            <!-- Notebook: your exported DS19 and DS20 notebook (HTML). Full analysis: your Lab 8 write-up. -->
-            <a href="insert.link">Notebook</a>
-            <a href="insert.link">Full analysis</a>
-          </div>
-        </article>
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="[Describe your image]">
-          <h3>Hierarchical clustering and DBSCAN</h3>
-          <p>[2 to 3 sentences about this project.]</p>
-          <ul class="tags"><li>hierarchical</li><li>DBSCAN</li></ul>
-          <div class="spacer"></div>
-          <div class="links">
-            <!-- Notebook: your exported DS21 and DS22 notebook (HTML). Full analysis: your Lab 8 write-up. -->
-            <a href="insert.link">Notebook</a>
-            <a href="insert.link">Full analysis</a>
+            <a href="labs/text.html" aria-label="Analysis for Dr. Seuss books">Analysis <svg aria-hidden="true"><use href="#next"/></svg></a>
+            <a href="notebooks/text.html" aria-label="Notebook for Dr. Seuss books"><svg aria-hidden="true"><use href="#book"/></svg>Notebook</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- =============================== EXPERIENCE =============================== -->
     <section id="experience" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">Work experience</h2>
-
+      <div class="section-heading"><h2 id="experience-heading">Experience</h2></div>
       <div class="entry">
-        <div class="when">Spring 2025 to Fall 2026</div>
         <div>
           <h3>Research Assistant</h3>
-          <div class="where">Cal Poly, SLO</div>
-          <ul>
-            <li>Designed API for quantum computing circuit transpilation between QForte and Qiskit</li>
-            <li>Implemented Stochastic Unitary Quantum Krylov Subspace Diagonalization on IBM Quantum computers</li>
-          </ul>
+          <p class="where">Cal Poly San Luis Obispo</p>
+          <p class="when">Spring 2025 – Fall 2026</p>
         </div>
+        <ul>
+          <li>Designed API for quantum computing circuit transpilation between QForte and Qiskit</li>
+          <li>Implemented Stochastic Unitary Quantum Krylov Subspace Diagonalization on IBM Quantum computers</li>
+        </ul>
       </div>
     </section>
 
-    <!-- ================================= SKILLS ================================= -->
     <section id="skills" aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Skills</h2>
+      <div class="section-heading"><h2 id="skills-heading">Skills</h2></div>
       <div class="skills">
         <div>
           <h3>Programming</h3>
-          <ul class="tags"><li>Python</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>Altair</li><li>Jupyter / Colab</li><li>HTML and CSS</li></ul>
+          <p>Python, pandas, NumPy, scikit-learn, Jupyter, Colab, HTML and CSS</p>
+        </div>
+        <div>
+          <h3>Quantum computing</h3>
+          <p>Qiskit, QForte, IBM Quantum</p>
         </div>
         <div>
           <h3>Data preparation</h3>
-          <ul class="tags"><li>cleaning</li><li>joins</li><li>group by</li><li>feature scaling</li><li>one-hot encoding</li><li>text vectorization</li></ul>
+          <p>Cleaning, joins, group by, feature scaling, one-hot encoding, text vectorization</p>
         </div>
         <div>
           <h3>Modeling</h3>
-          <ul class="tags"><li>linear regression</li><li>k-nearest neighbors</li><li>logistic regression</li><li>SVMs</li><li>decision trees</li><li>random forests</li></ul>
+          <p>Linear and logistic regression, KNN, SVMs, decision trees, random forests</p>
         </div>
         <div>
           <h3>Evaluation and clustering</h3>
-          <ul class="tags"><li>cross-validation</li><li>grid search</li><li>precision and recall</li><li>k-means</li><li>hierarchical clustering</li><li>DBSCAN</li></ul>
+          <p>Cross-validation, grid search, precision and recall, k-means, hierarchical clustering, DBSCAN</p>
         </div>
         <div>
           <h3>Communication</h3>
-          <ul class="tags"><li>data visualization</li><li>written reports</li><li>presentations</li></ul>
-        </div>
-        <div>
-          <h3>Other</h3>
-          <ul class="tags"><li>[skill]</li><li>[skill]</li></ul>
+          <p>Data visualization, written reports, presentations</p>
         </div>
       </div>
     </section>
 
-    <!-- ================================= COURSES ================================ -->
     <section id="courses" aria-labelledby="courses-heading">
-      <h2 id="courses-heading">Courses taken</h2>
+      <div class="section-heading"><h2 id="courses-heading">Courses</h2><span>Fall 2026</span></div>
       <ul class="courses">
-        <li><span class="code">DATA 3301</span> Introduction to Data Science (Fall 2026)
-          <span class="what">Data wrangling, visualization, distance and text, regression, classification, model evaluation, clustering</span></li>
-        <li><span class="code">CPE 5350</span> Digital Systems Design (Fall 2026)
-          <span class="what">Power, Delay, Area optimization of VLSI devices</span></li>
-        <li><span class="code">PHYS 341</span> Quantum Physics Laboratory (Fall 2026)
-          <span class="what">Nuclear Magnetic Resonance spectroscopy, gamma ray spectroscopy, optical pumping, uncertainty analysis</span></li>
+        <li><span>DATA 3301</span><div><h3>Introduction to Data Science</h3>
+          <p>Data wrangling, visualization, distance and text, regression, classification, model evaluation, clustering</p></div></li>
+        <li><span>CPE 5350</span><div><h3>Digital Systems Design</h3>
+          <p>Power, Delay, Area optimization of VLSI devices</p></div></li>
+        <li><span>PHYS 341</span><div><h3>Quantum Physics Laboratory</h3>
+          <p>Nuclear Magnetic Resonance spectroscopy, gamma ray spectroscopy, optical pumping, uncertainty analysis</p></div></li>
       </ul>
     </section>
-
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>Carter Spreen, 2026</p>
-    </div>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top <svg aria-hidden="true"><use href="#next"/></svg></a>
   </footer>
-
 </body>
 </html>

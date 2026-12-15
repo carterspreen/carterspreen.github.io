@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 248" font-family="Arial, sans-serif" font-size="16" fill="#283652">
+<title>Share of pitches funded by industry</title>
+<rect width="480" height="248" fill="#f3f6fc"/>
+<text x="24" y="32" text-anchor="start" font-size="18" fill="#283652" font-weight="700">Share of pitches funded by industry</text>
+<text x="147" y="61" text-anchor="end" font-size="16" fill="#505f7c" font-weight="400">Fitness / sports</text>
+<rect x="158" y="47" width="225" height="17" rx="3" fill="#098475"/>
+<text x="393" y="61" text-anchor="start" font-size="16" fill="#283652" font-weight="700">57.5%</text>
+<text x="147" y="92.1667" text-anchor="end" font-size="16" fill="#505f7c" font-weight="400">Health care</text>
+<rect x="158" y="78.1667" width="217.391" height="17" rx="3" fill="#098475"/>
+<text x="385.391" y="92.1667" text-anchor="start" font-size="16" fill="#283652" font-weight="700">55.6%</text>
+<text x="147" y="123.333" text-anchor="end" font-size="16" fill="#505f7c" font-weight="400">Clean tech</text>
+<rect x="158" y="109.333" width="217.391" height="17" rx="3" fill="#098475"/>
+<text x="385.391" y="123.333" text-anchor="start" font-size="16" fill="#283652" font-weight="700">55.6%</text>
+<text x="147" y="154.5" text-anchor="end" font-size="16" fill="#505f7c" font-weight="400">Pet products</text>
+<rect x="158" y="140.5" width="161.125" height="17" rx="3" fill="#3057ed"/>
+<text x="329.125" y="154.5" text-anchor="start" font-size="16" fill="#283652" font-weight="700">41.2%</text>
+<text x="147" y="185.667" text-anchor="end" font-size="16" fill="#505f7c" font-weight="400">Other</text>
+<rect x="158" y="171.667" width="150.502" height="17" rx="3" fill="#3057ed"/>
+<text x="318.502" y="185.667" text-anchor="start" font-size="16" fill="#283652" font-weight="700">38.5%</text>
+<text x="147" y="216.833" text-anchor="end" font-size="16" fill="#505f7c" font-weight="400">Business svcs.</text>
+<rect x="158" y="202.833" width="90.3009" height="17" rx="3" fill="#3057ed"/>
+<text x="258.301" y="216.833" text-anchor="start" font-size="16" fill="#283652" font-weight="700">23.1%</text>
+</svg>

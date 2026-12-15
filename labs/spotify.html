@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spotify genre clustering | Carter Spreen</title>
+  <meta name="description" content="DATA 3301 / Lab 08 / Spotify genre clustering">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#spotify">Projects</a>
+    </nav>
+  </header>
+  <main class="container report">
+    <p class="eyebrow">DATA 3301 / Lab 08 / K-means</p>
+    <h1>Spotify genre clustering</h1>
+    <figure>
+      <img src="../assets/thumbs/spotify.svg" alt="Track counts by cluster and playlist genre. All six genres appear in each cluster." width="480" height="248">
+    </figure>
+    <h2>Research question</h2>
+    <p>Can K-Means clustering discover the genres of songs based on Spotify's track analysis metrics?</p>
+    <h2>Data</h2>
+    <p>The dataset comes from Spotify's track analysis API, and was collected by Kaylin Pavlik. One row corresponds to a single song. The columns used were the Spotify track analysis metrics of danceability, energy, loudness, speechiness, acousticness, instrumentalness, liveness, valence, and tempo.</p>
+    <p>For the KMeans genre analysis, a subset of 2400 songs were selected, by sampling 400 songs each from all 6 labeled genres: latin, rock, rap, pop, edm, and r&amp;b.</p>
+    <h2>Methods</h2>
+    <p>The hyperparameters of interest are K (the number of clusters) and random_state (the starting state of the KMeans algorithm). The metrics used to evaluate the hyperparameter choices were inertia, silhouette, and the Adjusted Rand Index.</p>
+    <p>The silhouette score has a very well-defined local maximum of 0.164 at k=6, but the global maximum is 0.186 at k=2.</p>
+    <h2>Results</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Comparison</th><th scope="col">Adjusted Rand index</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Clusters vs. genres</th><td>0.056368</td></tr>
+          <tr><th scope="row">Shuffled clusters</th><td>−0.000099</td></tr>
+          <tr><th scope="row">Stability</th><td>0.989188</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The six clusters did not rediscover the six genres.</p>
+    <p>The Stability ARI is almost 1, which means that choosing a different random state didn't change the clusters to any significant degree, but they are still not exactly the same.</p>
+    <h2>Limitations</h2>
+    <p>Additionally, it's possible that the track analysis features don't express enough about the musical content of the songs in order to uniquely identify their genre. They are certainly useful for comparing some specific elements of musical composition, but it's clearly impossible that all of the nuance of a piece of music could be condensed into just 9 double-precision floating point numbers.</p>
+    <p class="source">Spotify · Kaylin Pavlik · TidyTuesday</p>
+    <div class="links">
+      <a class="button" href="../notebooks/spotify.html">Notebook <span aria-hidden="true">→</span></a>
+      <a href="../index.html#spotify">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

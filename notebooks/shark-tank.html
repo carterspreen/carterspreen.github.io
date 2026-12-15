@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shark Tank · Notebook | Carter Spreen</title>
+  <meta name="description" content="DATA 3301 / Lab 02 / Shark Tank">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#shark-tank">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">DATA 3301 / Lab 02 / Notebook excerpts</p>
+    <h1>Shark Tank</h1>
+    <a class="inline" href="../labs/shark-tank.html">Analysis <span aria-hidden="true">→</span></a>
+    <h2>Valuations</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>df[<span class="string">'Valuation'</span>] = (df[<span class="string">'Amount'</span>] / df[<span class="string">'Equity'</span>].replace(0, np.nan)).where(df[<span class="string">'Deal'</span>] == <span class="string">'Yes'</span>, 0)</code></pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>df[df[<span class="string">"Valuation"</span>] == df[<span class="string">"Valuation"</span>].max()][[<span class="string">'Company'</span>, <span class="string">'Equity'</span>, <span class="string">'Valuation'</span>]]</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">    Company  Equity   Valuation
+421    Zipz     0.1  25000000.0</pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>next_highest = df[df[<span class="string">"Valuation"</span>] &lt; df[<span class="string">"Valuation"</span>].max()][<span class="string">'Valuation'</span>].max()
+df[df[<span class="string">"Valuation"</span>] == next_highest][[<span class="string">'Company'</span>, <span class="string">'Valuation'</span>]]</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">            Company   Valuation
+464  Emazing Lights  13000000.0</pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>df.nlargest(1, <span class="string">'Amount'</span>)[[<span class="string">'Company'</span>, <span class="string">'Amount'</span>, <span class="string">'Equity'</span>, <span class="string">'Valuation'</span>]]</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">    Company     Amount  Equity   Valuation
+483  AirCar  5000000.0     0.5  10000000.0</pre>
+    </div>
+    <h2>Amount per investor</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>sharks = [<span class="string">'Corcoran'</span>, <span class="string">'Cuban'</span>, <span class="string">'Greiner'</span>, <span class="string">'Herjavec'</span>, <span class="string">'John'</span>, <span class="string">"O'Leary"</span>, <span class="string">'Harrington'</span>, <span class="string">'Guest'</span>]
+sharksDf = df[df[<span class="string">'Deal'</span>] == <span class="string">'Yes'</span>][[<span class="string">'Amount'</span>] + sharks]
+sharksSer = sharksDf[sharks].mul(sharksDf[<span class="string">'Amount'</span>], axis=0).div(sharksDf[sharks].sum(axis=1), axis=0).sum().sort_values(ascending=<span class="keyword">False</span>)</code></pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>sharksSer</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">Cuban         17817500.0
+Herjavec      16297500.0
+Greiner        8170000.0
+John           8154000.0
+O'Leary        7952500.0
+Corcoran       4912500.0
+Harrington      800000.0
+Guest           400000.0
+dtype: float64</pre>
+    </div>
+    <h2>Funding rates</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>df.head()
+group = df.groupby(<span class="string">'Industry'</span>)[<span class="string">'Deal'</span>].value_counts(normalize=<span class="keyword">True</span>)
+fund_rates = group.unstack()[<span class="string">'Yes'</span>].sort_values(ascending=<span class="keyword">False</span>)
+fund_rates</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">Industry
+Fitness / Sports         0.575000
+Healthcare               0.555556
+Green/CleanTech          0.555556
+Media / Entertainment    0.545455
+Food and Beverage        0.538462
+Lifestyle / Home         0.528571
+Children / Education     0.527273
+Consumer Products        0.526316
+Fashion / Beauty         0.462366
+Software / Tech          0.454545
+Pet Products             0.411765
+Uncertain / Other        0.384615
+Business Services        0.230769
+Name: Yes, dtype: float64</pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment">### Probability that a healthcare pitch is funded by Cuban.</span>
+
+df[df[<span class="string">'Industry'</span>]==<span class="string">'Healthcare'</span>][<span class="string">'Cuban'</span>].mean()</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">np.float64(0.2222222222222222)</pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment">### Probability that a pitch Cuban funded is in Healthcase industry</span>
+
+df[df[<span class="string">'Cuban'</span>]==1][<span class="string">'Industry'</span>].value_counts(normalize=<span class="keyword">True</span>).loc[<span class="string">'Healthcare'</span>]</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">np.float64(0.05263157894736842)</pre>
+    </div>
+    <p class="source">Shark Tank · Seasons 1–6</p>
+    <div class="links">
+      <a class="button" href="../labs/shark-tank.html">Analysis <span aria-hidden="true">→</span></a>
+      <a href="../index.html#shark-tank">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

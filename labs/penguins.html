@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penguins of Palmer Station | Carter Spreen</title>
+  <meta name="description" content="DATA 3301 / Lab 04 / Penguins of Palmer Station">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#penguins">Projects</a>
+    </nav>
+  </header>
+  <main class="container report">
+    <p class="eyebrow">DATA 3301 / Lab 04 / Linear regression</p>
+    <h1>Penguins of Palmer Station</h1>
+    <figure>
+      <img src="../assets/thumbs/penguins.svg" alt="Bill depth vs. body mass. The overall slope is negative and each species’ slope is positive." width="480" height="248">
+    </figure>
+    <p>Adding "species" to the model changes the bill depth coefficient from -193.01 to 256.55. Adding species to the model allows it to separate the ratio of body mass to bill depth from the fact that the possible range of bill depths and body masses are determined by the species.</p>
+    <h2>Body mass</h2>
+    <p>The sex_male coefficient means that the model predicts a male penguin to be 389.89 grams heavier than a female penguin, with all other features equal.</p>
+    <h2>Training error</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Mean absolute error (g)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Linear regression</th><td>226.93</td></tr>
+          <tr><th scope="row">KNN, k = 5</th><td>193.72</td></tr>
+          <tr><th scope="row">KNN, k = 1</th><td>0.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>K=1 is not the best model, even though its MAE is 0. Its MAE is only zero because it's being graded on the training set, and every point in the training set is its own nearest neighbor.</p>
+    <p class="source">Palmer Penguins · Kristen Gorman and Palmer Station LTER</p>
+    <div class="links">
+      <a class="button" href="../notebooks/penguins.html">Notebook <span aria-hidden="true">→</span></a>
+      <a href="../index.html#penguins">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titanic survival | Carter Spreen</title>
+  <meta name="description" content="DATA 3301 / Lab 07 / Titanic survival">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#titanic">Projects</a>
+    </nav>
+  </header>
+  <main class="container report">
+    <p class="eyebrow">DATA 3301 / Lab 07 / Decision trees</p>
+    <h1>Titanic survival</h1>
+    <figure>
+      <img src="../assets/thumbs/titanic.svg" alt="Training and validation accuracy by tree depth. Validation accuracy peaks at depth five." width="480" height="248">
+    </figure>
+    <p>As the tree gets deeper, training set accuracy continues going up while CV accuracy goes down after a certain point. That is overfitting.</p>
+    <p>The grid search picked max_depth=5 and min_samples_leaf=1.</p>
+    <h2>Test set</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Actual</th><th scope="col">Predicted died</th><th scope="col">Predicted survived</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Died</th><td>103</td><td>3</td></tr>
+          <tr><th scope="row">Survived</th><td>21</td><td>51</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The final tree often makes the mistake of predicting that someone died when they actually survived.</p>
+    <h2>Random forests</h2>
+    <p>The 200 trees in a forest come out different from each other because they are trained on different bootstrapped samples from the same training set, and with different randomly selected features.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">CV accuracy</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Decision tree</th><td>76.2%</td></tr>
+          <tr><th scope="row">Random forest</th><td>77.2%</td></tr>
+          <tr><th scope="row">Decision tree, depth 5</th><td>79.6%</td></tr>
+          <tr><th scope="row">Random forest, depth 5</th><td>80.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The forest beat the single tree at both depth settings, but only by about 1% in each case.</p>
+    <p class="source">Titanic · seaborn-data</p>
+    <div class="links">
+      <a class="button" href="../notebooks/titanic.html">Notebook <span aria-hidden="true">→</span></a>
+      <a href="../index.html#titanic">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

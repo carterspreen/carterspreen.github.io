@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cars and Fuel Efficiency · Notebook | Carter Spreen</title>
+  <meta name="description" content="DATA 3301 / Lab 03 / Cars and Fuel Efficiency">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#auto-mpg">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">DATA 3301 / Lab 03 / Notebook excerpts</p>
+    <h1>Cars and Fuel Efficiency</h1>
+    <a class="inline" href="../labs/auto-mpg.html">Analysis <span aria-hidden="true">→</span></a>
+    <h2>Horsepower and MPG</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>corr = df[[<span class="string">'horsepower'</span>, <span class="string">'mpg'</span>]].corr(method=<span class="string">'pearson'</span>).iloc[0, 1]
+corr</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">np.float64(-0.7784267838977762)</pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>corr_manual = df[<span class="string">'horsepower'</span>].cov(df[<span class="string">'mpg'</span>]) / (df[<span class="string">'horsepower'</span>].std() * df[<span class="string">'mpg'</span>].std())
+np.isclose(corr, corr_manual) <span class="comment">#type: ignore</span></code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">np.True_</pre>
+    </div>
+    <h2>Cylinders</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>points = []
+<span class="keyword">for</span> cyl in [4, 6, 8]:
+    corr = df[df[<span class="string">'cylinders'</span>]==cyl][[<span class="string">'horsepower'</span>, <span class="string">'mpg'</span>]].corr(method=<span class="string">'pearson'</span>).iloc[0,1]
+    num_cars = df[df[<span class="string">'cylinders'</span>]==cyl][<span class="string">'mpg'</span>].count()
+    points.append((cyl, corr, num_cars))
+
+pd.DataFrame(points, columns=[<span class="string">'cylinders'</span>, <span class="string">'correlation'</span>, <span class="string">'number of cars'</span>], index=[<span class="string">''</span>]*3)</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">  cylinders  correlation  number of cars
+          4    -0.591491             199
+          6     0.013135              83
+          8    -0.584799             103</pre>
+    </div>
+    <h2>Scaled and unscaled distances</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>features = [<span class="string">"mpg"</span>, <span class="string">"cylinders"</span>, <span class="string">"displacement"</span>, <span class="string">"horsepower"</span>, <span class="string">"weight"</span>, <span class="string">"acceleration"</span>]
+
+newer = df[<span class="string">"model year"</span>] &gt; 1973      <span class="comment"># True for cars newer than the Beetle</span>
+
+df.loc[[101]]</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">                    car name   mpg  cylinders  displacement  horsepower  \
+101  volkswagen super beetle  26.0          4          97.0        46.0
+
+     weight  acceleration  model year  origin
+101    1950          21.0        1973  Europe</pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">from</span> sklearn.preprocessing <span class="keyword">import</span> StandardScaler
+<span class="keyword">from</span> sklearn.metrics <span class="keyword">import</span> pairwise_distances
+
+scale = StandardScaler()
+df_scaled = scale.fit_transform(df[features])
+
+df_dists = df.assign(distance=pairwise_distances(df_scaled[[101]], df_scaled)[0])
+
+df_5a = df_dists[newer].sort_values(<span class="string">'distance'</span>).head(10)
+df_5a</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">                    car name   mpg  cylinders  displacement  horsepower  \
+193       chevrolet chevette  29.0          4          85.0        52.0
+194          chevrolet woody  24.5          4          98.0        60.0
+348           ford escort 2h  29.9          4          98.0        65.0
+129      toyota corolla 1200  32.0          4          71.0        65.0
+244         mazda glc deluxe  32.8          4          78.0        52.0
+301               datsun 210  31.8          4          85.0        65.0
+127              datsun b210  31.0          4          79.0        67.0
+143               datsun 710  32.0          4          83.0        61.0
+214        honda accord cvcc  31.5          4          98.0        68.0
+233  toyota corolla liftback  26.0          4          97.0        75.0
+
+     weight  acceleration  model year origin  distance
+193    2035          22.2        1976    USA  0.620787
+194    2164          22.1        1976    USA  0.626712
+348    2380          20.7        1981    USA  0.873774
+129    1836          21.0        1974  Japan  0.957446
+244    1985          19.4        1978  Japan  1.075782
+301    2020          19.2        1979  Japan  1.115650
+127    1950          19.0        1974  Japan  1.125342
+143    2003          19.0        1974  Japan  1.137298
+214    2045          18.5        1977  Japan  1.288887
+233    2265          18.2        1977  Japan  1.318958</pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>df_unscaled = df[features]
+
+df_dists = df.assign(distance=pairwise_distances(df_unscaled.loc[[101]], df_unscaled)[0])
+
+df_dists[newer].sort_values(<span class="string">'distance'</span>).head(10)</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">                     car name   mpg  cylinders  displacement  horsepower  \
+308     toyota corolla tercel  38.1          4          89.0        60.0
+378        honda civic (auto)  32.0          4          91.0        67.0
+127               datsun b210  31.0          4          79.0        67.0
+218     datsun f-10 hatchback  33.5          4          85.0        70.0
+195                 vw rabbit  29.0          4          90.0        70.0
+173         volkswagen rabbit  29.0          4          90.0        70.0
+377               honda civic  38.0          4          91.0        67.0
+371          mazda glc custom  31.0          4          91.0        68.0
+140         volkswagen dasher  26.0          4          79.0        67.0
+231  volkswagen rabbit custom  29.0          4          97.0        78.0
+
+     weight  acceleration  model year  origin   distance
+308    1968          18.8        1980   Japan  27.115494
+378    1965          15.7        1982   Japan  27.678331
+127    1950          19.0        1974   Japan  28.178006
+218    1945          16.8        1977   Japan  28.616254
+195    1937          14.2        1976  Europe  29.141723
+173    1937          14.0        1975  Europe  29.189039
+377    1965          15.0        1982   Japan  29.698485
+371    1970          17.6        1982   Japan  30.928304
+140    1963          15.5        1974  Europe  31.052375
+231    1940          14.5        1977  Europe  34.281919</pre>
+    </div>
+    <h2>Manhattan distance</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>df_scaled = scale.fit_transform(df[features])
+
+df_dists = df.assign(
+    distance=pairwise_distances(
+        metric=<span class="string">'manhattan'</span>, X=df_scaled[[101]], Y=df_scaled
+    )[0]
+)
+
+df_ec4a = df_dists[newer].sort_values(<span class="string">'distance'</span>).head(10)
+df_ec4a</code></pre>
+      <pre class="output" tabindex="0" aria-label="Saved output">                    car name   mpg  cylinders  displacement  horsepower  \
+193       chevrolet chevette  29.0          4          85.0        52.0
+194          chevrolet woody  24.5          4          98.0        60.0
+348           ford escort 2h  29.9          4          98.0        65.0
+129      toyota corolla 1200  32.0          4          71.0        65.0
+244         mazda glc deluxe  32.8          4          78.0        52.0
+143               datsun 710  32.0          4          83.0        61.0
+127              datsun b210  31.0          4          79.0        67.0
+301               datsun 210  31.8          4          85.0        65.0
+233  toyota corolla liftback  26.0          4          97.0        75.0
+214        honda accord cvcc  31.5          4          98.0        68.0
+
+     weight  acceleration  model year origin  distance
+193    2035          22.2        1976    USA  1.191476
+194    2164          22.1        1976    USA  1.217671
+348    2380          20.7        1981    USA  1.619901
+129    1836          21.0        1974  Japan  1.647133
+244    1985          19.4        1978  Japan  1.832176
+143    2003          19.0        1974  Japan  2.082214
+127    1950          19.0        1974  Japan  2.085804
+301    2020          19.2        1979  Japan  2.088926
+233    2265          18.2        1977  Japan  2.141913
+214    2045          18.5        1977  Japan  2.306749</pre>
+    </div>
+    <p class="source">Auto MPG · 1970–1982</p>
+    <div class="links">
+      <a class="button" href="../labs/auto-mpg.html">Analysis <span aria-hidden="true">→</span></a>
+      <a href="../index.html#auto-mpg">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

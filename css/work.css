@@ -1,0 +1,54 @@
+/* Reading pages share the portfolio navigation, colors and type. */
+.report, .notebook { padding-top: clamp(2.8rem, 6vw, 5rem); }
+.report { max-width: 45rem; }
+.notebook { max-width: 59rem; }
+main h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); margin: .85rem 0 1.3rem; text-wrap: balance; }
+main h2 { margin: 2.4rem 0 .85rem; font-size: clamp(1.4rem, 3vw, 1.7rem); letter-spacing: -.032em; }
+main > p:not(.eyebrow) { margin-bottom: 1.05rem; line-height: 1.75; }
+.report > p:not(.eyebrow, .source) { font-size: 1.08rem; }
+.inline { color: var(--blue); }
+.inline:hover { text-decoration: underline; text-underline-offset: .3rem; }
+figure { margin-block: 2rem 1.25rem; }
+figure img { width: 100%; border-radius: .85rem; }
+.source { border-top: 1px solid var(--line); padding-top: 1.2rem; margin-top: 2.25rem; font-size: .92rem; color: var(--muted); }
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.25rem; }
+table { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; }
+th, td { padding: .55em .72em; border-bottom: 1px solid var(--line); }
+th { color: var(--ink); font-weight: 600; }
+th:first-child { text-align: left; }
+thead { background: var(--tint); }
+.cell { margin-block: .9rem; border: 1px solid var(--line); border-radius: .85rem; }
+pre {
+  margin: 0;
+  padding: 1.2rem;
+  font: .9rem/1.65 var(--mono);
+  color: var(--ink);
+  background: var(--tint);
+  border-radius: .85rem;
+  overflow-x: auto;
+  tab-size: 4;
+}
+code { font: inherit; }
+pre:not(:last-child) { border-bottom-right-radius: 0; border-bottom-left-radius: 0; }
+.output { border-top: 1px solid var(--line); border-radius: 0 0 .85rem .85rem; background: var(--paper); }
+.keyword { color: #5a2db3; font-weight: bold; }
+.string { color: #03695f; }
+.comment { color: #53627d; }
+@media (max-width: 760px) {
+  .site-header nav { padding-block: 1rem; }
+  .eyebrow { font-size: .72rem; }
+  .report > p:not(.eyebrow, .source) { font-size: 1rem; }
+  table { font-size: .85rem; }
+  th, td { padding-inline: .45em; }
+  pre { padding: .8rem; font-size: .8rem; }
+}
+@media (max-width: 460px) {
+  .metrics { font-size: clamp(.7rem, 3.23vw, .85rem); }
+  .metrics th, .metrics td { padding-inline: .25em; }
+}
+@media print {
+  .report, .notebook { max-width: none; padding-top: 0; }
+  figure img { max-width: 28rem; }
+  tr { break-inside: avoid; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8pt; }
+}
