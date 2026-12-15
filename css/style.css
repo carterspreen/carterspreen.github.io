@@ -135,7 +135,7 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
   padding-top: 1.25rem;
   gap: 1rem;
 }
-.layout img { align-self: center; width: min(100%, 14rem); filter: none; mix-blend-mode: normal; }
+.layout img { align-self: center; width: min(100%, 30rem); filter: none; mix-blend-mode: normal; }
 .schematic span, .layout span { font: .79rem/1.5 var(--mono); }
 .schematic:hover, .layout:hover { color: white; text-decoration: underline; text-underline-offset: .22em; }
 .cover { display: block; }
