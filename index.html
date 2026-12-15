@@ -6,7 +6,8 @@
   <title>Carter Spreen | Computer Engineering &amp; Physics</title>
   <meta name="description" content="Computer Engineering + Physics student at Cal Poly SLO">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script src="kcpr/player.js" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -76,7 +77,7 @@
         </div>
       </article>
       <article class="highlight" id="sram">
-        <a class="schematic layout" href="labs/sram.pdf#page=4" aria-label="4×4 SRAM design in the report, page 4">
+        <a class="layout" href="labs/sram.pdf#page=4" aria-label="4×4 SRAM design in the report, page 4">
           <img src="assets/sram-4x4.png" alt="Stick diagram of the 4×4 SRAM array with alternating mirrored rows" width="1251" height="1701">
           <span>Figure 4. 4×4 SRAM design</span>
         </a>
@@ -90,6 +91,49 @@
             <a href="labs/sram.pdf#page=3">3×3 design</a>
             <a href="labs/sram.pdf#page=5">Comparison</a>
           </div>
+        </div>
+      </article>
+      <article class="highlight" id="kcpr">
+        <img class="record" src="assets/kcpr.webp" width="1440" height="912" loading="lazy" alt="Rating accuracy on 20 songs after 80 ratings. Nearest neighbors 50%, decision tree 40%, logistic regression 35%.">
+        <div class="description">
+          <p class="eyebrow">DATA 3301 / Final project</p>
+          <h3>KCPR Song Recommender</h3>
+          <div class="menus">
+            <label>Model
+              <select id="model">
+                <option>Nearest neighbors</option>
+                <option>Logistic regression</option>
+                <option>Decision tree</option>
+              </select>
+            </label>
+            <label>Selection
+              <select id="selection">
+                <option>Greedy</option>
+                <option>Temperature</option>
+              </select>
+            </label>
+          </div>
+          <div class="now-playing" aria-live="polite" aria-atomic="true">
+            <a id="song" target="_blank" rel="noopener noreferrer" hidden><span></span><svg aria-hidden="true"><use href="#out"/></svg></a>
+            <p id="status">2,851 songs</p>
+          </div>
+          <div id="launch" class="links">
+            <button id="start" class="button" hidden>Start session <svg aria-hidden="true"><use href="#next"/></svg></button>
+            <a href="https://github.com/carterspreen/carterspreen.github.io/blob/main/kcpr/recommender.py">Python source <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+          <fieldset id="player" aria-label="Listening session" hidden>
+            <div id="ratings">
+              <button>Like</button>
+              <button>Neutral</button>
+              <button>Dislike</button>
+            </div>
+            <div class="files">
+              <button id="save">Save CSV</button>
+              <button id="load">Load CSV</button>
+              <input id="file" type="file" accept=".csv" hidden>
+            </div>
+            <p id="file-error" role="alert"></p>
+          </fieldset>
         </div>
       </article>
       <h3 class="subheading" id="qlab">PHYS 341C <span>Quantum Physics Laboratory</span></h3>
@@ -267,7 +311,8 @@
       <ul class="courses">
         <li><span>DATA 3301</span><div><h3>Introduction to Data Science</h3>
           <p>Data wrangling, visualization, distance and text, regression, classification, model evaluation, clustering</p>
-          <a class="course-link" href="data-3301.html">Labs and notebooks <svg aria-hidden="true"><use href="#next"/></svg></a></div></li>
+          <a class="course-link" href="data-3301.html">Labs and notebooks <svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a class="course-link" href="#kcpr">KCPR recommender <svg aria-hidden="true"><use href="#next"/></svg></a></div></li>
         <li><span>CPE 5350</span><div><h3>Digital Systems Design</h3>
           <p>Power, delay, and area optimization of VLSI devices</p>
           <a class="course-link" href="#adders">Lab reports <svg aria-hidden="true"><use href="#next"/></svg></a></div></li>

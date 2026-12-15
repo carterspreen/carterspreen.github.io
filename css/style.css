@@ -113,8 +113,8 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
   align-items: center;
   box-shadow: 0 4px 18px #182a5606;
 }
-/* Figure 11 from the Lab 2 report */
-.schematic {
+/* Only the adder schematic needs the white-to-blue print treatment. */
+.schematic, .layout {
   align-self: stretch;
   display: flex;
   flex-direction: column;
@@ -128,16 +128,16 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
   border-radius: .65rem;
 }
 .highlight + .highlight { margin-top: 1.5rem; }
-#adders img { width: 100%; filter: invert(1) hue-rotate(-89deg) brightness(3.4) contrast(1.25); mix-blend-mode: screen; }
-.schematic.layout {
+.schematic img { width: 100%; filter: invert(1) hue-rotate(-89deg) brightness(3.4) contrast(1.25); mix-blend-mode: screen; }
+.layout {
   background-color: #121214;
   background-size: 10px 10px;
   padding-top: 1.25rem;
   gap: 1rem;
 }
-.layout img { align-self: center; width: min(100%, 14rem); }
-.schematic span { font: .79rem/1.5 var(--mono); }
-.schematic:hover { color: white; text-decoration: underline; text-underline-offset: .22em; }
+.layout img { align-self: center; width: min(100%, 14rem); filter: none; mix-blend-mode: normal; }
+.schematic span, .layout span { font: .79rem/1.5 var(--mono); }
+.schematic:hover, .layout:hover { color: white; text-decoration: underline; text-underline-offset: .22em; }
 .cover { display: block; }
 .cover img { width: 100%; border-radius: .68rem; }
 .description { padding-right: 1.25rem; }
@@ -164,6 +164,34 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
 .project .links a:first-child { color: var(--blue); }
 .links a:not(.button):hover { text-decoration: underline; text-underline-offset: .28rem; }
 
+/* KCPR listening session */
+#kcpr [hidden] { display: none; }
+.record { width: 100%; border-radius: .65rem; }
+#kcpr .description { min-width: 0; }
+#kcpr button, #kcpr select {
+  font: 600 .91rem/1.4 "Mona Sans", system-ui, sans-serif;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  cursor: pointer;
+}
+#kcpr button:not(.button), #kcpr select { background: var(--paper); color: var(--ink); padding: .6rem; }
+#kcpr button:not(.button):hover { border-color: var(--blue); color: var(--blue); }
+#kcpr button:disabled { cursor: wait; opacity: .6; }
+#kcpr :is(button, select):focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+#start { display: inline-flex; align-items: center; justify-content: center; }
+.menus { display: grid; grid-template-columns: 1.25fr 1fr; gap: .8rem; margin-top: 1.25rem; }
+.menus label { font-size: .83rem; font-weight: 600; min-width: 0; }
+.menus select { display: block; width: 100%; margin-top: .35rem; }
+.now-playing { margin: 1.05rem 0; }
+#song { color: var(--blue); overflow-wrap: anywhere; }
+#song svg { flex: none; width: 1em; }
+#status, #file-error { font-size: .89rem; }
+#player { padding: 0; margin: 0; border: 0; min-width: 0; }
+#ratings { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.files { display: flex; gap: 1.25rem; margin-top: .45rem; }
+#kcpr .files button { border: 0; padding-inline: 0; color: var(--blue); font-size: .85rem; }
+#file-error { color: #9c2d23; }
+
 /* Background and coursework */
 .entry { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
 .where, .skills p, .courses p { margin-top: .45rem; }
@@ -176,7 +204,7 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
 .courses { list-style: none; padding: 0; }
 .courses li { display: grid; grid-template-columns: 10rem auto; }
 .courses li + li { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.5rem; }
-.course-link { color: var(--blue); font-size: .9rem; padding-top: .55rem; }
+.course-link { color: var(--blue); font-size: .9rem; padding-top: .55rem; margin-right: 1.25rem; }
 .course-link:hover { text-decoration: underline; text-underline-offset: .25rem; }
 .archive { padding-top: clamp(2.8rem, 6vw, 5rem); }
 .archive h1 { margin: .8rem 0 2.4rem; font-size: clamp(2.1rem, 5vw, 3.6rem); text-wrap: balance; }
@@ -231,8 +259,8 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
   .links .button { padding-inline: .85rem; }
   .subheading { margin-block: 2.4rem 1rem; }
   .subheading span { display: block; margin: .35rem 0 0; font-size: 1rem; }
-  .schematic { padding: 1.2rem .85rem .85rem; gap: .8rem; }
-  .schematic span { font-size: clamp(.62rem, 2.7vw, .75rem); }
+  .schematic, .layout { padding: 1.2rem .85rem .85rem; gap: .8rem; }
+  .schematic span, .layout span { font-size: clamp(.62rem, 2.7vw, .75rem); }
   .description .links { column-gap: .9rem; }
   .grid, .entry, .skills, .courses li { grid-template-columns: 1fr; }
   .entry { gap: 1rem; }
@@ -244,6 +272,8 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
   .description .links { display: grid; grid-template-columns: 1fr 1fr; }
   .description .links a { justify-content: center; }
   .description .button { grid-column: 1 / -1; }
+  #launch a { grid-column: 1 / -1; }
+  .menus { grid-template-columns: 1fr; gap: .55rem; }
 }
 @media (max-width: 430px) {
   .social { column-gap: 1.5rem; }
