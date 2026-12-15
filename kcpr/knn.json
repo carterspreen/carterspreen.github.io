@@ -1089,6 +1089,11 @@
     }
   ],
   "config": {
-    "aria": false
+    "aria": false,
+    "style": {
+      "cell": {
+        "stroke": null
+      }
+    }
   }
 }

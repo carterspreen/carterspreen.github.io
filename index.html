@@ -6,8 +6,9 @@
   <title>Carter Spreen | Computer Engineering &amp; Physics</title>
   <meta name="description" content="Computer Engineering + Physics student at Cal Poly SLO">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <script src="kcpr/player.js?v=2" defer></script>
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="kcpr/player.js?v=3" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -59,45 +60,9 @@
         <h2 id="projects-heading">Projects</h2>
         <span>Fall 2026</span>
       </div>
-      <article class="highlight" id="adders">
-        <a class="schematic" href="labs/adder-architectures.pdf#page=9" aria-label="Sklansky adder schematics in the report, page 9">
-          <img src="assets/sklansky-rtl.png" alt="RTL schematic of the 32-bit Sklansky parallel-prefix adder" width="1944" height="875">
-          <span>Figure 11. Sklansky 32-bit adder RTL</span>
-        </a>
-        <div class="description">
-          <p class="eyebrow">CPE 5350 / Lab 2</p>
-          <h3>Adder Architecture Comparison</h3>
-          <p>This report compares behavioral, ripple-carry, and parallel-prefix architectures in terms of delay, area, and power usage. Results for 8, 16, 32, and 64-bit operand widths are included.</p>
-          <ul class="tags"><li>SystemVerilog</li><li>Vivado</li><li>Basys 3 FPGA</li></ul>
-          <div class="links">
-            <a class="button" href="labs/adder-architectures.pdf">Report (PDF) <svg aria-hidden="true"><use href="#next"/></svg></a>
-            <a href="labs/adder-architectures.pdf#page=3">Results</a>
-            <a href="labs/adder-architectures.pdf#page=11">Source code</a>
-          </div>
-        </div>
-      </article>
-      <article class="highlight" id="sram">
-        <a class="layout" href="labs/sram.pdf#page=2" aria-label="4×4 and 3×3 SRAM designs in the report, page 2">
-          <img src="assets/sram-arrays.png" alt="Stick diagrams of the 4×4 and 3×3 SRAM arrays side by side" width="2071" height="1481">
-          <span>Figure 2. 4×4 and 3×3 SRAM designs</span>
-        </a>
-        <div class="description">
-          <p class="eyebrow">CPE 5350 / Lab 1</p>
-          <h3>SRAM Layout</h3>
-          <p>My final design guideline was as follows: the array should be as easy to comprehend as possible, without being any larger than necessary.</p>
-          <ul class="tags"><li>StickOut</li><li>CMOS</li><li>Stick diagrams</li></ul>
-          <div class="links">
-            <a class="button" href="labs/sram.pdf">Report (PDF) <svg aria-hidden="true"><use href="#next"/></svg></a>
-            <a href="labs/sram.pdf#page=3">3×3 design</a>
-            <a href="labs/sram.pdf#page=5">Comparison</a>
-          </div>
-        </div>
-      </article>
       <article class="highlight" id="kcpr">
-        <div>
-          <a class="cover" id="knn" href="assets/kcpr-knn.svg?v=2" target="_blank" rel="noopener">
-            <img class="record" src="assets/kcpr-knn.svg?v=2" width="570" height="368" loading="lazy" alt="Example from 100 rated songs. The five nearest to Lucy Dacus’s Lost Time vote 38.2% Like, 24.5% Neutral and 37.3% Dislike.">
-          </a>
+        <div id="knn">
+          <img class="record" src="assets/kcpr-knn.svg?v=3" width="570" height="368" alt="Example from 100 rated songs. The five nearest to Lucy Dacus’s Lost Time vote 38.2% Like, 24.5% Neutral and 37.3% Dislike.">
           <p id="chart-error" hidden>Chart unavailable.</p>
         </div>
         <div class="description">
@@ -139,6 +104,40 @@
             </div>
             <p id="file-error" role="alert"></p>
           </fieldset>
+        </div>
+      </article>
+      <article class="highlight" id="adders">
+        <a class="schematic" href="labs/adder-architectures.pdf#page=9" aria-label="Sklansky adder schematics in the report, page 9">
+          <img src="assets/sklansky-rtl.png" alt="RTL schematic of the 32-bit Sklansky parallel-prefix adder" width="1944" height="875">
+          <span>Figure 11. Sklansky 32-bit adder RTL</span>
+        </a>
+        <div class="description">
+          <p class="eyebrow">CPE 5350 / Lab 2</p>
+          <h3>Adder Architecture Comparison</h3>
+          <p>This report compares behavioral, ripple-carry, and parallel-prefix architectures in terms of delay, area, and power usage. Results for 8, 16, 32, and 64-bit operand widths are included.</p>
+          <ul class="tags"><li>SystemVerilog</li><li>Vivado</li><li>Basys 3 FPGA</li></ul>
+          <div class="links">
+            <a class="button" href="labs/adder-architectures.pdf">Report (PDF) <svg aria-hidden="true"><use href="#next"/></svg></a>
+            <a href="labs/adder-architectures.pdf#page=3">Results</a>
+            <a href="labs/adder-architectures.pdf#page=11">Source code</a>
+          </div>
+        </div>
+      </article>
+      <article class="highlight" id="sram">
+        <a class="layout" href="labs/sram.pdf#page=2" aria-label="4×4 and 3×3 SRAM designs in the report, page 2">
+          <img src="assets/sram-arrays.png" alt="Stick diagrams of the 4×4 and 3×3 SRAM arrays side by side" width="2071" height="1481">
+          <span>Figure 2. 4×4 and 3×3 SRAM designs</span>
+        </a>
+        <div class="description">
+          <p class="eyebrow">CPE 5350 / Lab 1</p>
+          <h3>SRAM Layout</h3>
+          <p>My final design guideline was as follows: the array should be as easy to comprehend as possible, without being any larger than necessary.</p>
+          <ul class="tags"><li>StickOut</li><li>CMOS</li><li>Stick diagrams</li></ul>
+          <div class="links">
+            <a class="button" href="labs/sram.pdf">Report (PDF) <svg aria-hidden="true"><use href="#next"/></svg></a>
+            <a href="labs/sram.pdf#page=3">3×3 design</a>
+            <a href="labs/sram.pdf#page=5">Comparison</a>
+          </div>
         </div>
       </article>
       <h3 class="subheading" id="qlab">PHYS 341C <span>Quantum Physics Laboratory</span></h3>

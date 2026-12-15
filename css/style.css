@@ -18,14 +18,38 @@
 }
 
 :root {
+  color-scheme: only light;
   --blue: #254be7;
+  --button: #254be7;
+  --control-line: #bfc6d5;
+  --tag: #3e4e72;
+  --error: #9c2d23;
   --ink: #13192b;
   --body: #475168;
   --muted: #5c6578;
   --line: #dce1eb;
   --paper: #fff;
+  --surface: #fff;
   --tint: #f2f5fc;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --blue: #93afff;
+    --button: #3459dc;
+    --control-line: #465575;
+    --tag: #c4d4ff;
+    --error: #ff9c92;
+    --ink: #f1f5ff;
+    --body: #c2cde1;
+    --muted: #a6b4ce;
+    --line: #2e3b55;
+    --paper: #0b1120;
+    --surface: #111b30;
+    --tint: #1a2843;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -55,7 +79,7 @@ a {
   transition: color .15s, background-color .15s;
 }
 a:hover { color: var(--blue); }
-a:focus-visible, pre:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+a:focus-visible, button:focus-visible, pre:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
 .skip { position: absolute; left: 1rem; top: -6rem; background: var(--paper); padding: .6rem 1rem; }
 .skip:focus { top: 1rem; }
 .container { width: min(86%, 1136px); margin-inline: auto; }
@@ -63,14 +87,29 @@ a:focus-visible, pre:focus-visible { outline: 3px solid var(--blue); outline-off
 /* Navigation */
 .site-header { border-bottom: 1px solid var(--line); }
 .site-header nav, .sections, .social, .links, .site-footer { display: flex; align-items: center; }
-.site-header nav { min-height: 5rem; gap: clamp(1.25rem, 4vw, 3.5rem); font-size: .94rem; }
+.site-header nav { min-height: 5rem; gap: .75rem; font-size: .94rem; }
 .site-title { margin-right: auto; gap: .75rem; font-size: 1.16rem; letter-spacing: -.035em; font-weight: 700; }
 .site-title img { border-radius: 50%; }
-.sections { gap: clamp(1rem, 2.8vw, 2.45rem); }
+.sections { gap: clamp(1rem, 2.8vw, 2.45rem); margin-right: clamp(.5rem, 3vw, 2.75rem); }
 .sections a { padding-block: .5rem; }
-.contact { border: 1px solid #bfc6d5; padding: .55rem 1rem; border-radius: .55rem; }
+.contact, .theme-toggle { border: 1px solid var(--control-line); border-radius: .55rem; }
+.contact { padding: .55rem 1rem; }
 .contact svg { width: 1em; height: 1em; }
-.contact:hover { border-color: var(--blue); }
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+.theme-toggle svg { width: 1.3rem; height: 1.3rem; }
+.theme-toggle:hover { color: var(--blue); background: var(--tint); }
+.contact:hover, .theme-toggle:hover { border-color: var(--blue); }
+[data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
 
 /* Introduction */
 .intro {
@@ -101,7 +140,7 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
 .section-heading::after { content: ""; height: 1px; background: var(--line); flex: 1; }
 .section-heading > span { order: 1; color: var(--muted); font-weight: 400; letter-spacing: .06em; }
 .highlight, .project {
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 1.15rem;
 }
@@ -145,10 +184,10 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
 .description .eyebrow { font-size: .77rem; gap: .45rem; }
 
 .tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: 1.1rem 1.6rem; padding: 0; list-style: none; }
-.tags li { font-size: .79rem; font-weight: 600; color: #3e4e72; border-radius: .35rem; background: var(--tint); padding: .18rem .62rem; }
+.tags li { font-size: .79rem; font-weight: 600; color: var(--tag); border-radius: .35rem; background: var(--tint); padding: .18rem .62rem; }
 .links { gap: .5rem 1.6rem; flex-wrap: wrap; font-size: .92rem; }
 .links a { padding-block: .5rem; }
-.links .button, .button { color: white; background: var(--blue); padding: .69rem 1.16rem; border-radius: .55rem; gap: .8rem; }
+.links .button, .button { color: white; background: var(--button); padding: .69rem 1.16rem; border-radius: .55rem; gap: .8rem; }
 .button:hover { background: #1737b8; }
 .subheading { margin-block: 3.3rem 1.4rem; font-size: 1.58rem; }
 .subheading span { display: inline-block; margin-left: .5rem; font-weight: 400; font-size: 1.2rem; letter-spacing: -.015em; color: var(--muted); }
@@ -190,7 +229,7 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
 #ratings { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
 .files { display: flex; gap: 1.25rem; margin-top: .45rem; }
 #kcpr .files button { border: 0; padding-inline: 0; color: var(--blue); font-size: .85rem; }
-#file-error { color: #9c2d23; }
+#file-error { color: var(--error); }
 
 /* Background and coursework */
 .entry { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
@@ -229,7 +268,8 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
   .grid { gap: 1rem; }
 }
 @media (max-width: 920px) {
-  .site-header nav { gap: 1.25rem; font-size: .88rem; }
+  .site-header nav { font-size: .88rem; }
+  .sections { margin-right: 0; }
   .grid, .skills { grid-template-columns: 1fr 1fr; }
   .intro { grid-template-columns: 1.45fr 1fr; }
   .highlight { grid-template-columns: 1fr; gap: 1.55rem; }
@@ -244,6 +284,7 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
   .site-title img { width: 32px; }
   .sections { order: 1; width: 100%; justify-content: space-between; gap: .25rem; }
   .contact { padding: .38rem .62rem; font-size: .84rem; }
+  .theme-toggle { width: 2.25rem; height: 2.25rem; }
   .intro { grid-template-columns: 1fr; gap: 1.6rem; padding-block: 2.7rem 2.3rem; }
   .intro h1 { font-size: clamp(2.6rem, 12.3vw, 4.6rem); margin-block: .8rem; }
   .intro .eyebrow { font-size: .74rem; }
@@ -282,6 +323,9 @@ main > section + section:not(#projects) { margin-top: 5.5rem; }
 }
 @media (max-width: 365px) {
   .site-title { font-size: .94rem; }
+  .site-header nav { column-gap: .45rem; }
+  .contact { padding-inline: .45rem; }
+  .contact svg { display: none; }
   .section-heading::after { display: none; }
   .section-heading { justify-content: space-between; }
 }

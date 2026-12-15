@@ -84,7 +84,7 @@ layers += [
     label(legend, "label", "x", 344, 16, fill=color, bold=True, dx=14),
 ]
 chart = (alt.layer(*layers).properties(width=570, height=368, background=midnight, padding=0)
-         .configure_view(stroke=None).configure(aria=False))
+         .configure(aria=False, view=alt.ViewConfig(stroke=None)))
 spec = vl.vegalite_to_vega(chart.to_dict())
 (ROOT / "kcpr/knn.json").write_text(json.dumps(spec, indent=2) + "\n")
 

@@ -16,7 +16,7 @@ async function start() {
   const [source, history, analysis, chartFiles] = await Promise.all([
     read("recommender.py"), read(snapshot + "now_playing.csv"),
     read(snapshot + "track_analysis.csv"),
-    Promise.all([read("knn.py"), read("knn.json")]).catch(() => null),
+    Promise.all([read("knn.py"), read("knn.json?v=3")]).catch(() => null),
     python.loadPackage(["scikit-learn", "pandas"])
   ]);
   postMessage({ progress: "Loading songs…" });

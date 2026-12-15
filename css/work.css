@@ -38,6 +38,13 @@ pre:not(:last-child) { border-bottom-right-radius: 0; border-bottom-left-radius:
 .keyword { color: #5a2db3; font-weight: bold; }
 .string { color: #03695f; }
 .comment { color: #53627d; }
+@media screen {
+  [data-theme="dark"] .keyword { color: #cfb5ff; }
+  [data-theme="dark"] .string { color: #74e3c6; }
+  [data-theme="dark"] .comment { color: #a9b7d3; }
+  [data-theme="dark"] .output { background: var(--surface); }
+  [data-theme="dark"] .plot img { background: white; border-radius: .4rem; }
+}
 @media (max-width: 760px) {
   .site-header nav { padding-block: 1rem; }
   .eyebrow { font-size: .72rem; }

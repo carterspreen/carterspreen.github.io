@@ -6,17 +6,16 @@
   const status = get("status");
   const file = get("file");
   const error = get("file-error");
-  const chart = get("knn");
-  const image = chart.querySelector("img");
+  const image = document.querySelector("#knn img");
   const preview = { url: image.src, alt: image.alt };
   let worker;
 
   function updateChart(data) {
     if (image.src.startsWith("blob:")) URL.revokeObjectURL(image.src);
-    chart.hidden = Boolean(data.song && !data.svg);
-    get("chart-error").hidden = !chart.hidden;
+    image.hidden = Boolean(data.song && !data.svg);
+    get("chart-error").hidden = !image.hidden;
     image.alt = data.alt || preview.alt;
-    chart.href = image.src = data.svg
+    image.src = data.svg
       ? URL.createObjectURL(new Blob([data.svg], { type: "image/svg+xml" }))
       : preview.url;
   }
@@ -73,7 +72,7 @@
     start.disabled = true;
     status.textContent = "Loading Python…";
     try {
-      worker = new Worker("kcpr/worker.js?v=2");
+      worker = new Worker("kcpr/worker.js?v=3");
       worker.onerror = failed;
       worker.onmessage = receive;
       request({});
