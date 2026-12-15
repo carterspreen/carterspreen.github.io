@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulsed NMR · Notebook | Carter Spreen</title>
+  <meta name="description" content="PHYS 341C / Report 12 / Pulsed NMR">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#pulsed-nmr">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">PHYS 341C / Report 12 / Notebook excerpts</p>
+    <h1>Pulsed NMR</h1>
+    <a class="inline" href="../labs/qlab/pulsed-nmr.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+    <h2>Free induction decay</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">from</span> scipy.optimize <span class="keyword">import</span> curve_fit
+
+runs = pd.read_csv(<span class="string">"data/pnmr-runs.csv"</span>, index_col=<span class="string">"run_id"</span>)</code></pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>fid = runs.loc[<span class="string">"run_1"</span>]
+t2_star = fid.t2_star_us
+percent = round(100 * (15 + 10) / 255)
+dt2_star = t2_star * percent / 100
+
+plt.figure(figsize=(9, 5))
+plt.imshow(plt.imread(<span class="string">"plots/fid-scope-annotated.png"</span>))
+plt.axis(<span class="string">"off"</span>)
+plt.show()
+print(<span class="string">f"T₂* = {</span>t2_star<span class="string">:.0f} ± {</span>dt2_star<span class="string">:.0f} µs ({</span>percent<span class="string">}%)"</span>)</code></pre>
+      <div class="output">
+        <a class="plot" href="../assets/qlab/outputs/pulsed-nmr-3.png" aria-label="Full size. Mineral oil free induction decay on the oscilloscope."><img src="../assets/qlab/outputs/pulsed-nmr-3.png" alt="Mineral oil free induction decay on the oscilloscope." width="713" height="405" loading="lazy"></a>
+        <pre tabindex="0" aria-label="Saved output">T₂* = 130 ± 13 µs (10%)</pre>
+      </div>
+    </div>
+    <h2>Spin echoes</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>plt.figure(figsize=(9, 5))
+plt.imshow(plt.imread(<span class="string">"plots/echo-scope-annotated.png"</span>))
+plt.axis(<span class="string">"off"</span>)
+plt.show()
+
+echoes = pd.read_csv(<span class="string">"data/pnmr-echo-peaks.csv"</span>)
+t = echoes.time_after_a_ms.to_numpy()
+V = echoes.peak_above_baseline_v.to_numpy()</code></pre>
+      <div class="output">
+        <a class="plot" href="../assets/qlab/outputs/pulsed-nmr-5.png" aria-label="Full size. Oscilloscope trace of the mineral oil spin-echo sequence."><img src="../assets/qlab/outputs/pulsed-nmr-5.png" alt="Oscilloscope trace of the mineral oil spin-echo sequence." width="713" height="405" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Single-exponential fit</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>u = t - t[0]
+line = np.linspace(t[0], t[-1], 150)
+
+<span class="keyword">def</span> single(u, t2):
+    <span class="keyword">return</span> V[0] * np.exp(-u/t2)
+
+fit, cov = curve_fit(single, u[1:], V[1:], p0=[3], bounds=(0, np.inf))
+t2 = fit[0]
+dt2 = np.sqrt(cov[0, 0])
+
+<span class="keyword">def</span> plot_fit(curve, equation, title, filename):
+    plt.plot(t, V, <span class="string">"o"</span>, label=<span class="string">"Measured echo peaks"</span>)
+    plt.plot(line, curve, color=<span class="string">"red"</span>, label=equation)
+    plt.title(title)
+    plt.xlabel(<span class="string">"Echo time after A (ms)"</span>)
+    plt.ylabel(<span class="string">"Peak magnitude (V)"</span>)
+    plt.grid()
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(<span class="string">"plots/"</span> + filename)
+    plt.show()
+
+plot_fit(single(line - t[0], t2), <span class="string">"V = V₁ exp(−(t − t₁)/T₂)"</span>,
+         <span class="string">"Spin-echo decay with a single exponential"</span>, <span class="string">"echo-single-exponential.svg"</span>)</code></pre>
+      <div class="output">
+        <a class="plot" id="plot" href="../assets/qlab/outputs/pulsed-nmr-7.png" aria-label="Full size. Single-exponential fit to the mineral oil echo peaks."><img src="../assets/qlab/outputs/pulsed-nmr-7.png" alt="Single-exponential fit to the mineral oil echo peaks." width="630" height="470" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Two-exponential fit</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">def</span> double(u, c1, c2, tx):
+    <span class="keyword">return</span> c1 * np.exp(-u/tx) + c2 * np.exp(-u/t2)
+
+guess = [V[0]/2, V[0]/2, t2/2]
+fit, cov = curve_fit(double, u, V, p0=guess, bounds=(0, np.inf))
+c1, c2, tx = fit
+plot_fit(double(line - t[0], c1, c2, tx),
+         <span class="string">"V = C₁ exp(−(t − t₁)/Tx) + C₂ exp(−(t − t₁)/T₂)"</span>,
+         <span class="string">"Spin-echo decay with two exponentials"</span>, <span class="string">"echo-two-exponentials.svg"</span>)
+
+print(<span class="string">f"Single: V₁ = {</span>V[0]<span class="string">:.2f} V, T₂ = {</span>t2<span class="string">:.2f} ± {</span>dt2<span class="string">:.2f} ms"</span>)
+print(<span class="string">f"Double: C₁ = {</span>c1<span class="string">:.2f} V, C₂ = {</span>c2<span class="string">:.2f} V, Tx = {</span>tx<span class="string">:.2f} ms"</span>)</code></pre>
+      <div class="output">
+        <a class="plot" href="../assets/qlab/outputs/pulsed-nmr-9.png" aria-label="Full size. Two-exponential fit to the mineral oil echo peaks."><img src="../assets/qlab/outputs/pulsed-nmr-9.png" alt="Two-exponential fit to the mineral oil echo peaks." width="630" height="470" loading="lazy"></a>
+        <pre tabindex="0" aria-label="Saved output">Single: V₁ = 12.68 V, T₂ = 2.85 ± 0.39 ms
+Double: C₁ = 13.46 V, C₂ = 0.00 V, Tx = 2.70 ms</pre>
+      </div>
+    </div>
+    <h2>Relaxation times</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>pd.DataFrame({<span class="string">"Sample"</span>: [<span class="string">"Mineral oil"</span>],
+              <span class="string">"T₂* (µs)"</span>: [<span class="string">f"{</span>t2_star<span class="string">:.0f} ± {</span>dt2_star<span class="string">:.0f}"</span>],
+              <span class="string">"T₂ (ms)"</span>: [<span class="string">f"{</span>t2<span class="string">:.2f} ± {</span>dt2<span class="string">:.2f}"</span>]})</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">        Sample  T₂* (µs)      T₂ (ms)
+0  Mineral oil  130 ± 13  2.85 ± 0.39</pre>
+      </div>
+    </div>
+    <div class="links">
+      <a class="button" href="../labs/qlab/pulsed-nmr.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+      <a href="../index.html#pulsed-nmr">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

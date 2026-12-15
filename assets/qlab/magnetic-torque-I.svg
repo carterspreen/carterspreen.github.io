@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 248" font-family="Arial, sans-serif" font-size="16" fill="#283652">
+<title>Torque on a tilted magnetic moment</title>
+<rect width="480" height="248" fill="#f3f6fc"/>
+<text x="25" y="31" text-anchor="start" font-size="16" fill="#283652" font-weight="700">Torque on a tilted magnetic moment</text>
+<path d="M182.0,184.0 298.1,184.0" fill="none" stroke="#505f7c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M285.4,178.3 298.1,184.0 285.4,189.7" fill="none" stroke="#505f7c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M182.0,184.0 182.0,57.8" fill="none" stroke="#3057ed" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M176.3,70.5 182.0,57.8 187.7,70.5" fill="none" stroke="#3057ed" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M182.0,184.0 222.4,67.9" fill="none" stroke="#c95120" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M212.8,78.0 222.4,67.9 223.6,81.8" fill="none" stroke="#c95120" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M182.0,118.0 183.2,118.0 184.3,118.0 185.5,118.1 186.6,118.2 187.8,118.3 189.0,118.4 190.1,118.5 191.3,118.7 192.4,118.8 193.6,119.0 194.7,119.2 195.8,119.5 197.0,119.7 198.1,120.0 199.2,120.3 200.4,120.6 201.5,120.9 202.6,121.3 203.7,121.7" fill="none" stroke="#283652" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="192" y="109" text-anchor="middle" font-size="18" fill="#283652" font-weight="700">θ</text>
+<text x="164" y="66" text-anchor="end" font-size="18" fill="#3057ed" font-weight="700">B (+z)</text>
+<text x="238" y="70" text-anchor="start" font-size="18" fill="#c95120" font-weight="700">μ, L</text>
+<text x="308" y="190" text-anchor="start" font-size="17" fill="#505f7c" font-weight="700">+x</text>
+<circle cx="182.0" cy="184.0" r="11" fill="#283652"/>
+<circle cx="182.0" cy="184.0" r="8" fill="white"/>
+<circle cx="182.0" cy="184.0" r="3.6" fill="#283652"/>
+<text x="240" y="228" text-anchor="middle" font-size="18" fill="#283652" font-weight="700">τ = μ × B (−y)</text>
+</svg>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planck’s constant · Notebook | Carter Spreen</title>
+  <meta name="description" content="PHYS 341C / Report 02 / Planck’s constant">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#planck-constant">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">PHYS 341C / Report 02 / Notebook excerpts</p>
+    <h1>Planck’s constant</h1>
+    <a class="inline" href="../labs/qlab/planck-constant.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+    <h2>Photoelectric effect</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+data = pd.read_csv(<span class="string">"data/photoelectric-measurements.csv"</span>)
+wavelength = data.measured_wavelength_nm
+width = data.spectral_fwhm_nm
+V = data.stopping_voltage_v
+
+pd.DataFrame({<span class="string">"LED"</span>: data.led_color, <span class="string">"Wavelength (nm)"</span>: wavelength,
+              <span class="string">"FWHM (nm)"</span>: width, <span class="string">"Stopping voltage (V)"</span>: V})</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">            LED  Wavelength (nm)  FWHM (nm)  Stopping voltage (V)
+0      deep red              658         20                0.3939
+1           red              630         20                0.4801
+2        orange              611         20                0.5797
+3        yellow              591         15                0.6323
+4         green              567         35                0.6785
+5  bright green              520         40                0.8889
+6     turquoise              507         30                0.9312
+7          blue              460         30                1.1823
+8     deep blue              446         20                1.2597
+9        violet              397         20                1.6030</pre>
+      </div>
+    </div>
+    <h2>Linear fit</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>c = 299792458  <span class="comment"># m/s</span>
+e = 1.602176634e-19  <span class="comment"># C</span>
+
+f = c / (wavelength * 1e-9)  <span class="comment"># Hz</span>
+df = f * (width / 2) / wavelength
+dV = data.stopping_voltage_uncertainty_v
+
+(m, b), cov = np.polyfit(f, V, 1, cov=<span class="keyword">True</span>)
+dm, db = np.sqrt(np.diag(cov))
+
+print(<span class="string">f"Slope = {</span>m<span class="string">:.3e} ± {</span>dm<span class="string">:.1e} V/Hz"</span>)
+print(<span class="string">f"Intercept = {</span>b<span class="string">:.3f} ± {</span>db<span class="string">:.3f} V"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Slope = 3.958e-15 ± 5.9e-17 V/Hz
+Intercept = -1.395 ± 0.034 V</pre>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>plt.errorbar(f, V, xerr=df, yerr=dV, fmt=<span class="string">"o"</span>, capsize=3)
+plt.plot(f, m*f + b, label=<span class="string">f"V = {</span>m<span class="string">:.3e} f {</span>b<span class="string">:+.3f}"</span>)
+plt.title(<span class="string">"Stopping voltage vs. LED frequency"</span>)
+plt.xlabel(<span class="string">"Frequency (Hz)"</span>)
+plt.ylabel(<span class="string">"Stopping voltage (V)"</span>)
+plt.grid()
+plt.legend()
+plt.savefig(<span class="string">"plots/stopping-voltage.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" id="plot" href="../assets/qlab/outputs/planck-constant-4.png" aria-label="Full size. Stopping voltage vs. LED frequency, with a linear fit."><img src="../assets/qlab/outputs/planck-constant-4.png" alt="Stopping voltage vs. LED frequency, with a linear fit." width="567" height="454" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>h_fit = e * m
+dh = e * dm
+print(<span class="string">f"Fitted h = ({</span>h_fit/1e-34<span class="string">:.2f} ± {</span>dh/1e-34<span class="string">:.2f}) × 10⁻³⁴ J s"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Fitted h = (6.34 ± 0.10) × 10⁻³⁴ J s</pre>
+      </div>
+    </div>
+    <h2>Effective work function</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>W = -e * b  <span class="comment"># J</span>
+print(<span class="string">f"W = {</span>W/e<span class="string">:.3f} ± {</span>db<span class="string">:.3f} eV"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">W = 1.395 ± 0.034 eV</pre>
+      </div>
+    </div>
+    <h2>Individual values and SDOM</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>h = (e * V + W) / f
+
+pd.DataFrame({<span class="string">"LED"</span>: data.led_color, <span class="string">"Frequency (THz)"</span>: (f/1e12).round(1),
+              <span class="string">"h (10⁻³⁴ J s)"</span>: (h/1e-34).round(3)})</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">            LED  Frequency (THz)  h (10⁻³⁴ J s)
+0      deep red            455.6          6.292
+1           red            475.9          6.314
+2        orange            490.7          6.449
+3        yellow            507.3          6.404
+4         green            528.7          6.284
+5  bright green            576.5          6.348
+6     turquoise            591.3          6.304
+7          blue            651.7          6.337
+8     deep blue            672.2          6.328
+9        violet            755.1          6.362</pre>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>h_mean = h.mean()
+sdom = h.std(ddof=1) / np.sqrt(len(h))
+print(<span class="string">f"Mean h = ({</span>h_mean/1e-34<span class="string">:.3f} ± {</span>sdom/1e-34<span class="string">:.3f}) × 10⁻³⁴ J s"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Mean h = (6.342 ± 0.016) × 10⁻³⁴ J s</pre>
+      </div>
+    </div>
+    <h2>Comparison with the SI value</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>accepted = 6.62607015e-34  <span class="comment"># J s</span>
+print(<span class="string">f"Fit vs. SI = {</span>100*(h_fit/accepted - 1)<span class="string">:.1f}%"</span>)
+print(<span class="string">f"Mean vs. SI = {</span>100*(h_mean/accepted - 1)<span class="string">:.1f}%"</span>)
+print(<span class="string">f"Mean vs. fit = {</span>100*(h_mean/h_fit - 1)<span class="string">:.3f}%"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Fit vs. SI = -4.3%
+Mean vs. SI = -4.3%
+Mean vs. fit = 0.002%</pre>
+      </div>
+    </div>
+    <div class="links">
+      <a class="button" href="../labs/qlab/planck-constant.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+      <a href="../index.html#planck-constant">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

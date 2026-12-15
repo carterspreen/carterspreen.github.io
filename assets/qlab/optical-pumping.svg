@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 248" font-family="Arial, sans-serif" font-size="16" fill="#283652">
+<title>Rubidium resonance field vs. RF frequency</title>
+<rect width="480" height="248" fill="#f3f6fc"/>
+<path d="M60.0,181.0 448.0,181.0" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="186" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">22</text>
+<path d="M60.0,153.4 448.0,153.4" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="158.357" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">25</text>
+<path d="M60.0,125.7 448.0,125.7" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="130.714" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">28</text>
+<path d="M60.0,98.1 448.0,98.1" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="103.071" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">31</text>
+<path d="M60.0,70.4 448.0,70.4" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="75.4286" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">34</text>
+<text x="68.6222" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">100</text>
+<text x="154.844" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">105</text>
+<text x="241.067" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">110</text>
+<text x="327.289" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">115</text>
+<text x="413.511" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">120</text>
+<text x="255" y="232" text-anchor="middle" font-size="16" fill="#283652" font-weight="700">RF frequency (kHz)</text>
+<text x="25" y="30" text-anchor="start" font-size="16" fill="#283652" font-weight="700">Sweep field (µT)</text>
+<rect x="265" y="19" width="13" height="13" rx="3" fill="#3057ed"/>
+<text x="285" y="31" text-anchor="start" font-size="15" fill="#283652" font-weight="400">Rb-87</text>
+<path d="M88.5,167.4 426.1,141.3" fill="none" stroke="#3057ed" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="88.5" cy="167.2" r="6.5" fill="white"/>
+<circle cx="88.5" cy="167.2" r="5" fill="#3057ed"/>
+<circle cx="177.3" cy="160.7" r="6.5" fill="white"/>
+<circle cx="177.3" cy="160.7" r="5" fill="#3057ed"/>
+<circle cx="273.8" cy="153.0" r="6.5" fill="white"/>
+<circle cx="273.8" cy="153.0" r="5" fill="#3057ed"/>
+<circle cx="330.9" cy="149.0" r="6.5" fill="white"/>
+<circle cx="330.9" cy="149.0" r="5" fill="#3057ed"/>
+<circle cx="426.1" cy="141.0" r="6.5" fill="white"/>
+<circle cx="426.1" cy="141.0" r="5" fill="#3057ed"/>
+<rect x="367" y="19" width="13" height="13" rx="3" fill="#c95120"/>
+<text x="387" y="31" text-anchor="start" font-size="15" fill="#283652" font-weight="400">Rb-85</text>
+<path d="M88.5,102.5 426.1,64.6" fill="none" stroke="#c95120" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="88.5" cy="102.4" r="6.5" fill="white"/>
+<circle cx="88.5" cy="102.4" r="5" fill="#c95120"/>
+<circle cx="177.3" cy="92.5" r="6.5" fill="white"/>
+<circle cx="177.3" cy="92.5" r="5" fill="#c95120"/>
+<circle cx="273.8" cy="82.1" r="6.5" fill="white"/>
+<circle cx="273.8" cy="82.1" r="5" fill="#c95120"/>
+<circle cx="330.9" cy="75.2" r="6.5" fill="white"/>
+<circle cx="330.9" cy="75.2" r="5" fill="#c95120"/>
+<circle cx="426.1" cy="64.5" r="6.5" fill="white"/>
+<circle cx="426.1" cy="64.5" r="5" fill="#c95120"/>
+</svg>

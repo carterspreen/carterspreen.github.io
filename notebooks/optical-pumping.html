@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optical pumping · Notebook | Carter Spreen</title>
+  <meta name="description" content="PHYS 341C / Report 11 / Optical pumping">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#optical-pumping">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">PHYS 341C / Report 11 / Notebook excerpts</p>
+    <h1>Optical pumping</h1>
+    <a class="inline" href="../labs/qlab/optical-pumping.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+    <h2>Sweep fields at resonance</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+data = pd.read_csv(<span class="string">"data/optical-pumping-clean.csv"</span>)
+f = data.rf_frequency_khz
+zero = data.zero_field_monitor_mv
+mu0 = 1.25663706127e-6
+
+<span class="keyword">def</span> field(turns, radius, current):
+    <span class="keyword">return</span> (4/5)**1.5 * mu0 * turns * current / radius * 1e6  <span class="comment"># µT</span>
+
+B87 = field(11, 0.1639, data.rb87_monitor_mv / 1000)
+B85 = field(11, 0.1639, data.rb85_monitor_mv / 1000)
+null = field(11, 0.1639, zero / 1000)
+dB = null.std(ddof=1)
+print(<span class="string">f"Estimated field uncertainty = {</span>dB<span class="string">:.3f} µT"</span>)
+
+pd.DataFrame({<span class="string">"RF (kHz)"</span>: f, <span class="string">"Null (mA)"</span>: zero,
+              <span class="string">"Rb87 (mA)"</span>: data.rb87_monitor_mv, <span class="string">"Rb85 (mA)"</span>: data.rb85_monitor_mv,
+              <span class="string">"Rb87 (µT)"</span>: B87, <span class="string">"Rb85 (µT)"</span>: B85}).round(2)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Estimated field uncertainty = 0.053 µT</pre>
+        <pre tabindex="0" aria-label="Saved output">   RF (kHz)  Null (mA)  Rb87 (mA)  Rb85 (mA)  Rb87 (µT)  Rb85 (µT)
+0    101.15     155.60      389.4      505.9      23.50      30.53
+1    106.30     156.89      401.1      523.8      24.21      31.61
+2    111.90     156.10      414.9      542.5      25.04      32.74
+3    115.21     157.90      422.1      554.9      25.47      33.49
+4    120.73     156.30      436.5      574.0      26.34      34.64</pre>
+      </div>
+    </div>
+    <h2>Rubidium resonances</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>h = 6.62607015e-34
+mu_B = 9.2740100657e-24
+rows = []
+
+<span class="keyword">for</span> name, B, ref, color in [(<span class="string">"Rb87"</span>, B87, 0.500, <span class="string">"tab:blue"</span>),
+                            (<span class="string">"Rb85"</span>, B85, 0.333, <span class="string">"tab:orange"</span>)]:
+    (m, b), cov = np.polyfit(f, B, 1, cov=<span class="keyword">True</span>)
+    dm = np.sqrt(cov[0, 0])
+    g = h / (mu_B * m * 1e-9)  <span class="comment"># µT/kHz to T/Hz</span>
+    dg = g * dm / m
+    difference = (g - ref) / np.hypot(dg, 0.001)
+    rows.append([name, <span class="string">f"{</span>m<span class="string">:.4f} ± {</span>dm<span class="string">:.4f}"</span>, <span class="string">f"{</span>g<span class="string">:.4f} ± {</span>dg<span class="string">:.4f}"</span>,
+                 <span class="string">f"{</span>ref<span class="string">:.3f} ± 0.001"</span>, round(difference, 2)])
+
+    plt.plot(f, m*f+b, color=color, label=<span class="string">f"{</span>name<span class="string">}: B = {</span>m<span class="string">:.4f}f + {</span>b<span class="string">:.2f}"</span>)
+    plt.errorbar(f, B, yerr=dB, fmt=<span class="string">"o"</span>, color=color, markersize=3, capsize=4)
+
+plt.title(<span class="string">"Rubidium resonance field vs. RF frequency"</span>)
+plt.xlabel(<span class="string">"RF frequency (kHz)"</span>)
+plt.ylabel(<span class="string">"Sweep field (µT)"</span>)
+plt.grid()
+plt.legend()
+plt.tight_layout()
+plt.savefig(<span class="string">"plots/rubidium-zeeman-resonances.svg"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" id="plot" href="../assets/qlab/outputs/optical-pumping-3.png" aria-label="Full size. Resonance fields for rubidium-87 and rubidium-85 vs. RF frequency."><img src="../assets/qlab/outputs/optical-pumping-3.png" alt="Resonance fields for rubidium-87 and rubidium-85 vs. RF frequency." width="630" height="470" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>pd.DataFrame(rows, columns=[<span class="string">"Isotope"</span>, <span class="string">"m (µT/kHz)"</span>, <span class="string">"|gF|"</span>, <span class="string">"Swar et al."</span>, <span class="string">"Δ (σ)"</span>])</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">  Isotope       m (µT/kHz)             |gF|    Swar et al.  Δ (σ)
+0    Rb87  0.1447 ± 0.0022  0.4937 ± 0.0074  0.500 ± 0.001  -0.85
+1    Rb85  0.2098 ± 0.0017  0.3405 ± 0.0027  0.333 ± 0.001   2.59</pre>
+      </div>
+    </div>
+    <h2>Precision magnetometer</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>horizontal = null.mean()
+sdom = dB / np.sqrt(len(null))
+print(<span class="string">f"Horizontal sweep field = {</span>horizontal<span class="string">:.3f} ± {</span>sdom<span class="string">:.3f} µT"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Horizontal sweep field = 9.448 ± 0.024 µT</pre>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>vertical = field(20, 0.11735, 0.175)
+H = np.array([horizontal, 23.574768])
+V = np.array([vertical, 39.736200])
+pd.DataFrame({<span class="string">"Horizontal (µT)"</span>: H, <span class="string">"Down (µT)"</span>: V,
+              <span class="string">"Total (µT)"</span>: np.hypot(H, V),
+              <span class="string">"Inclination (°)"</span>: np.degrees(np.arctan(V/H))},
+             index=[<span class="string">"Estimate"</span>, <span class="string">"WMM2025"</span>]).round(2)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">          Horizontal (µT)  Down (µT)  Total (µT)  Inclination (°)
+Estimate             9.45      26.82       28.43            70.59
+WMM2025             23.57      39.74       46.20            59.32</pre>
+      </div>
+    </div>
+    <div class="links">
+      <a class="button" href="../labs/qlab/optical-pumping.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+      <a href="../index.html#optical-pumping">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

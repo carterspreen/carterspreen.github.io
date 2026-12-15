@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 248" font-family="Arial, sans-serif" font-size="16" fill="#283652">
+<title>Single-exponential fit to mineral oil spin echoes</title>
+<rect width="480" height="248" fill="#f3f6fc"/>
+<path d="M60.0,181.0 448.0,181.0" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="186" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">0</text>
+<path d="M60.0,153.4 448.0,153.4" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="158.357" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">3</text>
+<path d="M60.0,125.7 448.0,125.7" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="130.714" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">6</text>
+<path d="M60.0,98.1 448.0,98.1" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="103.071" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">9</text>
+<path d="M60.0,70.4 448.0,70.4" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="75.4286" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">12</text>
+<text x="65.8522" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">1</text>
+<text x="124.374" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">2</text>
+<text x="182.896" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">3</text>
+<text x="241.418" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">4</text>
+<text x="299.94" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">5</text>
+<text x="358.462" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">6</text>
+<text x="416.983" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">7</text>
+<text x="255" y="232" text-anchor="middle" font-size="16" fill="#283652" font-weight="700">Echo time after A (ms)</text>
+<text x="25" y="30" text-anchor="start" font-size="16" fill="#283652" font-weight="700">Peak magnitude (V)</text>
+<path d="M78.1,64.2 80.5,65.8 82.9,67.4 85.2,69.0 87.6,70.6 90.0,72.2 92.3,73.7 94.7,75.2 97.1,76.7 99.4,78.2 101.8,79.6 104.2,81.0 106.5,82.4 108.9,83.8 111.2,85.2 113.6,86.5 116.0,87.9 118.3,89.2 120.7,90.5 123.1,91.8 125.4,93.0 127.8,94.2 130.2,95.5 132.5,96.7 134.9,97.9 137.3,99.0 139.6,100.2 142.0,101.3 144.3,102.4 146.7,103.5 149.1,104.6 151.4,105.7 153.8,106.8 156.2,107.8 158.5,108.8 160.9,109.9 163.3,110.9 165.6,111.9 168.0,112.8 170.4,113.8 172.7,114.7 175.1,115.7 177.4,116.6 179.8,117.5 182.2,118.4 184.5,119.3 186.9,120.1 189.3,121.0 191.6,121.8 194.0,122.7 196.4,123.5 198.7,124.3 201.1,125.1 203.5,125.9 205.8,126.7 208.2,127.4 210.6,128.2 212.9,128.9 215.3,129.7 217.6,130.4 220.0,131.1 222.4,131.8 224.7,132.5 227.1,133.2 229.5,133.8 231.8,134.5 234.2,135.2 236.6,135.8 238.9,136.4 241.3,137.1 243.7,137.7 246.0,138.3 248.4,138.9 250.7,139.5 253.1,140.1 255.5,140.6 257.8,141.2 260.2,141.8 262.6,142.3 264.9,142.9 267.3,143.4 269.7,143.9 272.0,144.5 274.4,145.0 276.8,145.5 279.1,146.0 281.5,146.5 283.8,147.0 286.2,147.4 288.6,147.9 290.9,148.4 293.3,148.8 295.7,149.3 298.0,149.7 300.4,150.2 302.8,150.6 305.1,151.0 307.5,151.5 309.9,151.9 312.2,152.3 314.6,152.7 317.0,153.1 319.3,153.5 321.7,153.9 324.0,154.3 326.4,154.6 328.8,155.0 331.1,155.4 333.5,155.7 335.9,156.1 338.2,156.4 340.6,156.8 343.0,157.1 345.3,157.5 347.7,157.8 350.1,158.1 352.4,158.4 354.8,158.8 357.1,159.1 359.5,159.4 361.9,159.7 364.2,160.0 366.6,160.3 369.0,160.6 371.3,160.9 373.7,161.1 376.1,161.4 378.4,161.7 380.8,162.0 383.2,162.2 385.5,162.5 387.9,162.8 390.2,163.0 392.6,163.3 395.0,163.5 397.3,163.8 399.7,164.0 402.1,164.2 404.4,164.5 406.8,164.7 409.2,164.9 411.5,165.2 413.9,165.4 416.3,165.6 418.6,165.8 421.0,166.0 423.4,166.3 425.7,166.5 428.1,166.7 430.4,166.9" fill="none" stroke="#c95120" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="78.1" cy="64.2" r="7.8" fill="white"/>
+<circle cx="78.1" cy="64.2" r="6.3" fill="#3057ed"/>
+<circle cx="149.5" cy="90.1" r="7.8" fill="white"/>
+<circle cx="149.5" cy="90.1" r="6.3" fill="#3057ed"/>
+<circle cx="219.8" cy="124.1" r="7.8" fill="white"/>
+<circle cx="219.8" cy="124.1" r="6.3" fill="#3057ed"/>
+<circle cx="288.8" cy="149.4" r="7.8" fill="white"/>
+<circle cx="288.8" cy="149.4" r="6.3" fill="#3057ed"/>
+<circle cx="361.4" cy="170.1" r="7.8" fill="white"/>
+<circle cx="361.4" cy="170.1" r="6.3" fill="#3057ed"/>
+<circle cx="430.4" cy="178.1" r="7.8" fill="white"/>
+<circle cx="430.4" cy="178.1" r="6.3" fill="#3057ed"/>
+<text x="450" y="30" text-anchor="end" font-size="16" fill="#c95120" font-weight="700">T₂ = 2.85 ± 0.39 ms</text>
+</svg>

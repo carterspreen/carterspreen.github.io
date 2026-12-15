@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speed of light · Notebook | Carter Spreen</title>
+  <meta name="description" content="PHYS 341C / Report 01 / Speed of light">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#light-speed">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">PHYS 341C / Report 01 / Notebook excerpts</p>
+    <h1>Speed of light</h1>
+    <a class="inline" href="../labs/qlab/light-speed.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+    <h2>Round-trip delay</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+data = pd.read_csv(<span class="string">"data/scope-delay-readings.csv"</span>)
+L = 2 * data.distance_cm / 100  <span class="comment"># round-trip distance in m</span>
+t = data.delay_ns
+meas = data.acquisition == <span class="string">"meas"</span></code></pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># fit the Meas readings</span>
+(m, b), cov = np.polyfit(L[meas], t[meas], 1, cov=<span class="keyword">True</span>)
+dm, db = np.sqrt(np.diag(cov))
+
+c_fit = 1e9 / m  <span class="comment"># ns to s</span>
+dc = c_fit * dm / m
+
+print(<span class="string">f"Slope = {</span>m<span class="string">:.2f} ± {</span>dm<span class="string">:.2f} ns/m"</span>)
+print(<span class="string">f"Offset = {</span>b<span class="string">:.2f} ± {</span>db<span class="string">:.2f} ns"</span>)
+print(<span class="string">f"c = ({</span>c_fit/1e8<span class="string">:.2f} ± {</span>dc/1e8<span class="string">:.2f}) × 10⁸ m/s"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Slope = 3.26 ± 0.19 ns/m
+Offset = -2.13 ± 0.33 ns
+c = (3.07 ± 0.18) × 10⁸ m/s</pre>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>plt.scatter(L[meas], t[meas], label=<span class="string">"Meas"</span>)
+plt.plot(L[meas], m*L[meas] + b, label=<span class="string">f"t = {</span>m<span class="string">:.2f}L {</span>b<span class="string">:+.2f}"</span>)
+plt.title(<span class="string">"Round-trip delay of the LED pulse"</span>)
+plt.xlabel(<span class="string">"Round-trip distance L (m)"</span>)
+plt.ylabel(<span class="string">"Delay t (ns)"</span>)
+plt.grid()
+plt.legend()
+plt.savefig(<span class="string">"plots/flight-time.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" id="plot" href="../assets/qlab/outputs/light-speed-3.png" aria-label="Full size. Pulse delay vs. round-trip distance."><img src="../assets/qlab/outputs/light-speed-3.png" alt="Pulse delay vs. round-trip distance." width="567" height="454" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Individual speeds and SDOM</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>speeds = L / (t * 1e-9)  <span class="comment"># m/s</span>
+mean = speeds.mean()
+sdom = speeds.std(ddof=1) / np.sqrt(len(speeds))
+
+print(<span class="string">f"Mean speed = ({</span>mean/1e8<span class="string">:.2f} ± {</span>sdom/1e8<span class="string">:.2f}) × 10⁸ m/s"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Mean speed = (5.49 ± 0.25) × 10⁸ m/s</pre>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>i = data.index + 1
+cursors = data.acquisition == <span class="string">"cursors"</span>
+plt.scatter(i[cursors], speeds[cursors]/1e8, label=<span class="string">"Cursors"</span>)
+plt.scatter(i[meas], speeds[meas]/1e8, label=<span class="string">"Meas"</span>)
+plt.axhline(mean/1e8, color=<span class="string">"red"</span>, label=<span class="string">"Mean"</span>)
+plt.xticks(i)
+plt.xlabel(<span class="string">"Measurement number"</span>)
+plt.ylabel(<span class="string">"Speed (10⁸ m/s)"</span>)
+plt.title(<span class="string">"Speed of light from individual measurements"</span>)
+plt.legend()
+plt.grid(axis=<span class="string">"y"</span>)
+plt.savefig(<span class="string">"plots/individual-speeds.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" href="../assets/qlab/outputs/light-speed-6.png" aria-label="Full size. Individual speed estimates from cursor and Meas readings."><img src="../assets/qlab/outputs/light-speed-6.png" alt="Individual speed estimates from cursor and Meas readings." width="567" height="454" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Comparison</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>print(<span class="string">f"Mean vs. Meas fit = {</span>100*(mean/c_fit - 1)<span class="string">:.1f}%"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Mean vs. Meas fit = 78.9%</pre>
+      </div>
+    </div>
+    <div class="links">
+      <a class="button" href="../labs/qlab/light-speed.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+      <a href="../index.html#light-speed">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

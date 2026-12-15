@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zeeman effect · Notebook | Carter Spreen</title>
+  <meta name="description" content="PHYS 341C / Report 10 / Zeeman effect">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#zeeman">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">PHYS 341C / Report 10 / Notebook excerpts</p>
+    <h1>Zeeman effect</h1>
+    <a class="inline" href="../labs/qlab/zeeman.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+    <h2>Zeeman shifts</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># read the zeeman data</span>
+data = pd.read_csv(<span class="string">"data/zeeman-peaks.csv"</span>)
+
+<span class="comment"># relabel the peaks in accordance with lab manual</span>
+labels = {<span class="string">"-1 (Outer)"</span>: <span class="string">"σ₊"</span>, <span class="string">"0"</span>: <span class="string">"σ₀"</span>, <span class="string">"1 (Inner)"</span>: <span class="string">"σ₋"</span>}
+
+<span class="comment"># set up the dataframe</span>
+data[<span class="string">"B (mT)"</span>] = data.field_mt
+data[<span class="string">"Side"</span>] = data.side.str.title()
+data[<span class="string">"Peak"</span>] = data.peak_label_as_written.map(labels)
+data = data.set_index([<span class="string">"B (mT)"</span>, <span class="string">"Side"</span>, <span class="string">"Peak"</span>]).sort_index()</code></pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># physical constants</span>
+h = 4.135667696e-15  <span class="comment"># eV s</span>
+c = 299792458
+
+<span class="comment"># glass index of refraction</span>
+n = 1.46
+
+<span class="comment"># energy of cadmium photon</span>
+E0 = h * c / 643.8e-9 * 1e6  <span class="comment"># μeV</span>
+
+<span class="comment"># find the angle inside the etalon</span>
+<span class="keyword">def</span> get_beta(alpha, dalpha):
+    a = np.radians(alpha)
+    beta = np.arcsin(np.sin(a) / n)
+    dbeta = np.cos(a) * np.radians(dalpha) / (n * np.cos(beta))
+    <span class="keyword">return</span> beta, dbeta
+
+<span class="keyword">def</span> get_energy_shifts(beta, dbeta):
+    <span class="comment"># Isolate the unshifted peaks</span>
+    center = beta.xs(<span class="string">"σ₀"</span>, level=<span class="string">"Peak"</span>)
+    dcenter = dbeta.xs(<span class="string">"σ₀"</span>, level=<span class="string">"Peak"</span>)
+    <span class="comment"># Isolate the shifted peaks</span>
+    b = beta.drop(<span class="string">"σ₀"</span>, level=<span class="string">"Peak"</span>)
+    db = dbeta.drop(<span class="string">"σ₀"</span>, level=<span class="string">"Peak"</span>)
+
+    <span class="comment"># compute energy shifts</span>
+    E = E0 * np.cos(center) / np.cos(b)
+    <span class="comment"># propagate errors</span>
+    peak_error = E * np.tan(b) * db
+    center_error = np.tan(center) * dcenter
+    dshift = np.hypot(peak_error, E * center_error)
+    <span class="comment"># return shifts and errors</span>
+    <span class="keyword">return</span> E - E0, dshift, peak_error, center_error
+
+<span class="comment"># extract alpha and uncertainties</span>
+alpha = data.peak_angle_deg
+dalpha = data.peak_location_uncertainty_as_recorded
+
+<span class="comment"># get beta and the energy shifts</span>
+beta, dbeta = get_beta(alpha, dalpha)
+shift, dshift, peak_error, center_error = get_energy_shifts(beta, dbeta)
+
+<span class="comment"># create a pretty table</span>
+table = pd.DataFrame({
+    <span class="string">"α (°)"</span>: alpha,
+    <span class="string">"δα (°)"</span>: dalpha,
+    <span class="string">"β (°)"</span>: np.degrees(beta),
+    <span class="string">"δβ (°)"</span>: np.degrees(dbeta),
+    <span class="string">"ΔE (μeV)"</span>: shift.round(2),
+    <span class="string">"δ(ΔE) (μeV)"</span>: dshift.round(2)
+}, index=shift.index)
+table.round(4)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">                    α (°)  δα (°)   β (°)  δβ (°)  ΔE (μeV)  δ(ΔE) (μeV)
+B (mT) Side  Peak
+209    Left  σ₊   -0.7491  0.0168 -0.5131  0.0115     14.30         8.40
+             σ₋   -0.5991  0.0166 -0.4103  0.0114    -13.53         8.12
+       Right σ₊    0.7069  0.0166  0.4842  0.0114     12.05         7.80
+             σ₋    0.5756  0.0168  0.3942  0.0115    -11.12         7.58
+236    Left  σ₊   -0.7710  0.0167 -0.5281  0.0114     16.74         7.11
+             σ₋   -0.5994  0.0166 -0.4105  0.0114    -15.62         6.75
+       Right σ₊    0.7281  0.0167  0.4987  0.0114     14.83         7.88
+             σ₋    0.5775  0.0169  0.3955  0.0116    -12.23         7.62
+265    Left  σ₊   -0.7720  0.0168 -0.5288  0.0115     16.80         6.01
+             σ₋   -0.5980  0.0216 -0.4096  0.0148    -16.00         6.00
+       Right σ₊    0.7393  0.0213  0.5064  0.0146     16.34         6.92
+             σ₋    0.5666  0.0219  0.3881  0.0150    -14.70         6.39
+293    Left  σ₊   -0.7917  0.0168 -0.5423  0.0115     19.74         6.69
+             σ₋   -0.5887  0.0215 -0.4032  0.0147    -18.81         6.60
+       Right σ₊    0.7495  0.0168  0.5133  0.0115     17.10         5.84
+             σ₋    0.5550  0.0266  0.3801  0.0182    -17.81         6.21
+313    Left  σ₊   -0.7932  0.0168 -0.5433  0.0115     19.90         5.53
+             σ₋   -0.5790  0.0264 -0.3966  0.0181    -20.55         5.90
+       Right σ₊    0.7601  0.0215  0.5206  0.0147     19.14         6.52
+             σ₋    0.5453  0.0221  0.3735  0.0151    -19.44         5.77
+330    Left  σ₊   -0.8023  0.0107 -0.5495  0.0073     22.53         6.58
+             σ₋   -0.5783  0.0167 -0.3961  0.0114    -20.03         6.69
+       Right σ₊    0.7702  0.0166  0.5275  0.0114     20.98         6.98
+             σ₋    0.5363  0.0265  0.3673  0.0182    -21.07         7.19</pre>
+      </div>
+    </div>
+    <h2>Bohr magneton from each branch</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># extract the energy shifts and errors for each peak</span>
+shifts = shift.unstack(<span class="string">"Peak"</span>)
+errors = dshift.unstack(<span class="string">"Peak"</span>)
+<span class="comment"># get the magnetic field values from the cursed multi-index table</span>
+B = shifts.index.get_level_values(<span class="string">"B (mT)"</span>).to_numpy()
+B = B / 1000  <span class="comment"># mT to T</span>
+<span class="comment"># separate the energies of the shifted peaks</span>
+up = shifts[<span class="string">"σ₊"</span>]
+down = shifts[<span class="string">"σ₋"</span>]
+d_up = errors[<span class="string">"σ₊"</span>]
+d_down = errors[<span class="string">"σ₋"</span>]
+
+<span class="comment"># fit a straight line and get the uncertainties in the slope and intercept</span>
+<span class="keyword">def</span> fit(B, y, dy):
+    coeffs, cov = np.polyfit(B, y, 1, w=1/dy, cov=<span class="string">"unscaled"</span>)
+    m, b = coeffs
+    dm = np.sqrt(cov[0, 0])
+    db = np.sqrt(cov[1, 1])
+    <span class="keyword">return</span> m, b, dm, db
+
+<span class="comment"># fit the upshifted peaks</span>
+m_up, b_up, dm_up, db_up = fit(B, up, d_up)
+<span class="comment"># fit the downshifted peaks</span>
+m_down, b_down, dm_down, db_down = fit(B, down, d_down)
+
+<span class="comment"># show the two sides separately so the error bars don't overlap</span>
+fig, axes = plt.subplots(1, 2, figsize=(8, 4), sharey=<span class="keyword">True</span>, layout=<span class="string">"constrained"</span>)
+<span class="keyword">for</span> ax, side in zip(axes, [<span class="string">"Left"</span>, <span class="string">"Right"</span>]):
+    mask = shifts.index.get_level_values(<span class="string">"Side"</span>) == side
+
+    <span class="comment"># plot the upshifted peaks and their fit</span>
+    ax.plot(B, m_up * B + b_up, color=<span class="string">"blue"</span>,
+            label=<span class="string">f"σ₊: ΔE = {</span>m_up<span class="string">:.2f} B {</span>b_up<span class="string">:+.2f}"</span>)
+    ax.errorbar(B[mask], up[mask], yerr=d_up[mask], fmt=<span class="string">"o"</span>, color=<span class="string">"blue"</span>, capsize=3)
+
+    <span class="comment"># plot the downshifted peaks and their fit</span>
+    ax.plot(B, m_down * B + b_down, color=<span class="string">"red"</span>,
+            label=<span class="string">f"σ₋: ΔE = {</span>m_down<span class="string">:.2f} B {</span>b_down<span class="string">:+.2f}"</span>)
+    ax.errorbar(B[mask], down[mask], yerr=d_down[mask], fmt=<span class="string">"o"</span>, color=<span class="string">"red"</span>, capsize=3)
+
+    ax.set_title(side + <span class="string">" fringe"</span>)
+    ax.set_xlabel(<span class="string">"Magnetic field B (T)"</span>)
+    ax.grid(alpha=0.3)
+
+axes[0].set_ylabel(<span class="string">"Energy shift (μeV)"</span>)
+plt.suptitle(<span class="string">"Zeeman shifts"</span>)
+lines, equations = axes[0].get_legend_handles_labels()
+fig.legend(lines, equations, loc=<span class="string">"outside lower center"</span>, ncol=2)
+plt.savefig(<span class="string">"plots/zeeman-branches.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" id="plot" href="../assets/qlab/outputs/zeeman-5.png" aria-label="Full size. Energy shifts for the σ+ and σ− peaks in the left and right fringes."><img src="../assets/qlab/outputs/zeeman-5.png" alt="Energy shifts for the σ+ and σ− peaks in the left and right fringes." width="811" height="408" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Combined fit</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># average the magnitudes of the two shifts</span>
+both = (abs(up) + abs(down)) / 2
+
+<span class="comment"># propagate the peak and center uncertainties</span>
+peak_errors = peak_error.unstack(<span class="string">"Peak"</span>)
+pair_error = np.hypot(peak_errors[<span class="string">"σ₊"</span>], peak_errors[<span class="string">"σ₋"</span>]) / 2
+d_both = np.hypot(pair_error, both * center_error)
+
+<span class="comment"># fit the combined dataset</span>
+m_both, b_both, dm_both, db_both = fit(B, both, d_both)
+
+<span class="comment"># plot the combined dataset with fits</span>
+fig, axes = plt.subplots(1, 2, figsize=(8, 4), sharey=<span class="keyword">True</span>, layout=<span class="string">"constrained"</span>)
+<span class="keyword">for</span> ax, side in zip(axes, [<span class="string">"Left"</span>, <span class="string">"Right"</span>]):
+    mask = shifts.index.get_level_values(<span class="string">"Side"</span>) == side
+    ax.plot(B, m_both * B + b_both, color=<span class="string">"green"</span>,
+            label=<span class="string">f"Combined fit: |ΔE| = {</span>m_both<span class="string">:.2f} B {</span>b_both<span class="string">:+.2f}"</span>)
+    ax.errorbar(B[mask], both[mask], yerr=d_both[mask], fmt=<span class="string">"o"</span>, color=<span class="string">"green"</span>, capsize=3)
+    ax.set_title(side + <span class="string">" fringe"</span>)
+    ax.set_xlabel(<span class="string">"Magnetic field B (T)"</span>)
+    ax.grid(alpha=0.3)
+
+<span class="comment"># configure plot</span>
+axes[0].set_ylabel(<span class="string">"Mean shift magnitude (μeV)"</span>)
+plt.suptitle(<span class="string">"Mean magnitude of the Zeeman shifts"</span>)
+lines, equations = axes[0].get_legend_handles_labels()
+fig.legend(lines, equations, loc=<span class="string">"outside lower center"</span>, ncol=2)
+plt.savefig(<span class="string">"plots/zeeman-combined.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" href="../assets/qlab/outputs/zeeman-7.png" aria-label="Full size. Mean magnitude of the Zeeman shifts in both fringes."><img src="../assets/qlab/outputs/zeeman-7.png" alt="Mean magnitude of the Zeeman shifts in both fringes." width="811" height="408" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># accepted Bohr magneton</span>
+accepted = 57.883817982
+print(<span class="string">f"Accepted μB = {</span>accepted<span class="string">:.4f} μeV/T"</span>)
+
+<span class="comment"># compare the magnitude of each slope with the accepted Bohr magneton</span>
+diff_up = (abs(m_up) - accepted) / dm_up
+diff_down = (abs(m_down) - accepted) / dm_down
+diff_both = (abs(m_both) - accepted) / dm_both
+
+<span class="comment"># display the comparison</span>
+results = [
+    [<span class="string">"σ₊"</span>, <span class="string">f"{</span>m_up<span class="string">:.1f} ± {</span>dm_up<span class="string">:.1f}"</span>, <span class="string">f"{</span>b_up<span class="string">:.2f} ± {</span>db_up<span class="string">:.2f}"</span>, diff_up],
+    [<span class="string">"σ₋"</span>, <span class="string">f"{</span>m_down<span class="string">:.1f} ± {</span>dm_down<span class="string">:.1f}"</span>, <span class="string">f"{</span>b_down<span class="string">:.2f} ± {</span>db_down<span class="string">:.2f}"</span>, diff_down],
+    [<span class="string">"Pair mean"</span>, <span class="string">f"{</span>m_both<span class="string">:.1f} ± {</span>dm_both<span class="string">:.1f}"</span>, <span class="string">f"{</span>b_both<span class="string">:.2f} ± {</span>db_both<span class="string">:.2f}"</span>, diff_both]
+]
+pd.DataFrame(results, columns=[<span class="string">"Branch"</span>, <span class="string">"m (μeV/T)"</span>, <span class="string">"b (μeV)"</span>, <span class="string">"Δ (σ)"</span>]).round(2)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Accepted μB = 57.8838 μeV/T</pre>
+        <pre tabindex="0" aria-label="Saved output">      Branch     m (μeV/T)        b (μeV)  Δ (σ)
+0         σ₊   64.0 ± 49.2  -0.06 ± 13.95   0.12
+1         σ₋  -72.7 ± 48.3   3.20 ± 13.64   0.31
+2  Pair mean   69.0 ± 15.1   -1.76 ± 4.16   0.74</pre>
+      </div>
+    </div>
+    <h2>Free spectral range</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>thickness = 4e-3  <span class="comment"># m</span>
+fsr = c / (2 * 1.457 * thickness)
+spacing = h * fsr * 1e6  <span class="comment"># μeV</span>
+print(<span class="string">f"Free spectral range = {</span>fsr<span class="string">:.4e} Hz"</span>)
+print(<span class="string">f"Order spacing = {</span>spacing<span class="string">:.2f} μeV"</span>)
+print(<span class="string">f"First overlap field = {</span>spacing/(2*accepted)<span class="string">:.3f} T"</span>)
+print(<span class="string">f"Largest recorded field = {</span>B.max()<span class="string">:.3f} T"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Free spectral range = 2.5720e+10 Hz
+Order spacing = 106.37 μeV
+First overlap field = 0.919 T
+Largest recorded field = 0.330 T</pre>
+      </div>
+    </div>
+    <div class="links">
+      <a class="button" href="../labs/qlab/zeeman.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+      <a href="../index.html#zeeman">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

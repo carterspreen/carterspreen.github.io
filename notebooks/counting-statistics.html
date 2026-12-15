@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counting statistics · Notebook | Carter Spreen</title>
+  <meta name="description" content="PHYS 341C / Report 06 / Counting statistics">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#counting-statistics">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">PHYS 341C / Report 06 / Notebook excerpts</p>
+    <h1>Counting statistics</h1>
+    <a class="inline" href="../labs/qlab/counting-statistics.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+    <h2>Background count rate</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+<span class="keyword">from</span> math <span class="keyword">import</span> factorial
+
+<span class="comment"># import the lab data</span>
+data = pd.read_csv(<span class="string">"data/counting-statistics.csv"</span>)
+<span class="comment"># background count series</span>
+background = data[data.series == <span class="string">"background"</span>].iloc[0]
+<span class="comment"># high count rate series</span>
+high = data[data.series == <span class="string">"high"</span>]
+<span class="comment"># low count rate series</span>
+low = data[data.series == <span class="string">"low"</span>].counts
+
+<span class="comment"># calculate background rate and uncertainty</span>
+bg = background.counts / background.dwell_s
+dbg = np.sqrt(background.counts) / background.dwell_s
+<span class="comment"># dwell time for high count rate series</span>
+dt = high.dwell_s.iloc[0]
+<span class="comment"># background-subtracted counts</span>
+counts = high.counts - bg * dt
+
+<span class="comment"># print background count rate</span>
+print(<span class="string">f"Background = {</span>bg<span class="string">:.2f} ± {</span>dbg<span class="string">:.2f} counts/s"</span>)
+print(<span class="string">f"Subtract {</span>bg*dt<span class="string">:.1f} counts per {</span>dt<span class="string">:.0f} s interval"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Background = 5.40 ± 0.23 counts/s
+Subtract 54.0 counts per 10 s interval</pre>
+      </div>
+    </div>
+    <h2>Gaussian parameters and net rate</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># number of counting intervals</span>
+N = len(counts)
+<span class="comment"># average counts per interval</span>
+mean = counts.mean()
+<span class="comment"># std deviation of counts per interval</span>
+s = counts.std(ddof=1)
+<span class="comment"># standard deviation of the mean</span>
+sdom = s / np.sqrt(N)
+<span class="comment"># background count rate</span>
+rate = mean / dt
+<span class="comment"># error in background count rate</span>
+rate_error = np.hypot(sdom / dt, dbg)
+
+<span class="comment"># print results</span>
+print(<span class="string">f"N = {</span>N<span class="string">}, mean = {</span>mean<span class="string">:.2f} counts, s = {</span>s<span class="string">:.2f} counts"</span>)
+print(<span class="string">f"SDOM = {</span>sdom<span class="string">:.2f} counts per interval"</span>)
+print(<span class="string">f"Net rate = {</span>rate<span class="string">:.2f} ± {</span>rate_error<span class="string">:.2f} counts/s"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">N = 100, mean = 3060.01 counts, s = 59.22 counts
+SDOM = 5.92 counts per interval
+Net rate = 306.00 ± 0.64 counts/s</pre>
+      </div>
+    </div>
+    <h2>Histogram</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">def</span> gaussian(x):
+    <span class="keyword">return</span> np.exp(-0.5 * ((x - mean) / s)**2) / (s * np.sqrt(2*np.pi))
+
+width = s / 2
+edges = mean + np.arange(-6, 7) * width
+observed, _ = np.histogram(counts, bins=edges)
+mid = (edges[:-1] + edges[1:]) / 2
+print(<span class="string">f"Bin width = {</span>width<span class="string">:.2f} counts"</span>)
+print(<span class="string">f"Gaussian peak height = {</span>N * width * gaussian(mean)<span class="string">:.2f} intervals"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Bin width = 29.61 counts
+Gaussian peak height = 19.95 intervals</pre>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code>x = np.linspace(edges[0], edges[-1], 400)
+plt.bar(mid, observed, width=width, yerr=np.sqrt(observed), capsize=3, alpha=0.5)
+plt.plot(x, N * width * gaussian(x), label=<span class="string">"Gaussian"</span>)
+plt.xlabel(<span class="string">"Corrected counts in 10 s"</span>)
+plt.ylabel(<span class="string">"Number of intervals"</span>)
+plt.title(<span class="string">"High count rate after background subtraction"</span>)
+plt.legend()
+plt.savefig(<span class="string">"plots/high-counts.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" id="plot" href="../assets/qlab/outputs/counting-statistics-6.png" aria-label="Full size. Background-corrected counts in 10-second intervals with a Gaussian curve."><img src="../assets/qlab/outputs/counting-statistics-6.png" alt="Background-corrected counts in 10-second intervals with a Gaussian curve." width="574" height="454" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Observed and predicted fractions</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># check Gaussian fraction within n sigma</span>
+<span class="keyword">def</span> area(left, right):
+    x = np.linspace(left, right, 1001)
+    <span class="keyword">return</span> np.trapezoid(gaussian(x), x)
+
+<span class="comment"># loop over n sigma</span>
+<span class="keyword">for</span> n in [1, 2]:
+    <span class="comment"># observed counts within n sigma</span>
+    total = observed[abs(mid - mean) &lt; n*s].sum()
+    <span class="comment"># Gaussian fraction within n sigma</span>
+    fraction = area(mean - n*s, mean + n*s)
+    <span class="comment"># print result for this n</span>
+    print(<span class="string">f"Within {</span>n<span class="string">}σ: {</span>total<span class="string">}/{</span>N<span class="string">} observed, {</span>100*fraction<span class="string">:.2f}% Gaussian"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Within 1σ: 67/100 observed, 68.27% Gaussian
+Within 2σ: 94/100 observed, 95.45% Gaussian</pre>
+      </div>
+    </div>
+    <h2>Low count rate</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># mean and SDOM for low count rate series</span>
+mu = low.mean()
+mu_error = low.std(ddof=1) / np.sqrt(len(low))
+<span class="comment"># observed frequency of counts</span>
+frequency = np.bincount(low)
+<span class="comment"># possible counts (k)</span>
+k = np.arange(len(frequency))
+<span class="comment"># Poisson prediction for each k</span>
+prediction = len(low) * np.exp(-mu) * mu**k / [factorial(i) <span class="keyword">for</span> i in k]
+
+<span class="comment"># print results</span>
+print(<span class="string">f"Mean ± SDOM = {</span>mu<span class="string">:.2f} ± {</span>mu_error<span class="string">:.2f} counts per interval"</span>)
+pd.DataFrame({<span class="string">"Counts"</span>: k, <span class="string">"Observed"</span>: frequency,
+              <span class="string">"Poisson"</span>: prediction.round(2)}).set_index(<span class="string">"Counts"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Mean ± SDOM = 1.29 ± 0.12 counts per interval</pre>
+        <pre tabindex="0" aria-label="Saved output">        Observed  Poisson
+Counts
+0             29    27.53
+1             35    35.51
+2             22    22.90
+3              9     9.85
+4              2     3.18
+5              3     0.82</pre>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># low count rate plot</span>
+plt.bar(k, frequency, yerr=np.sqrt(frequency), capsize=3, alpha=0.5)
+plt.scatter(k, prediction, color=<span class="string">"red"</span>, label=<span class="string">f"Poisson, μ = {</span>mu<span class="string">:.2f}"</span>, zorder=3)
+plt.xticks(k)
+plt.xlabel(<span class="string">"Counts per interval"</span>)
+plt.ylabel(<span class="string">"Number of intervals"</span>)
+plt.title(<span class="string">"Low count rate"</span>)
+plt.legend()
+plt.savefig(<span class="string">"plots/low-counts.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" href="../assets/qlab/outputs/counting-statistics-11.png" aria-label="Full size. Low counts with Poisson predictions."><img src="../assets/qlab/outputs/counting-statistics-11.png" alt="Low counts with Poisson predictions." width="563" height="454" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Chi-squared analysis</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># function for chi-squared test</span>
+<span class="keyword">def</span> chi_squared(observed, expected):
+    <span class="keyword">return</span> np.sum((observed - expected)**2 / expected)
+
+<span class="comment"># expected populations of the plotted bins</span>
+expected = np.array([N * area(a, b) <span class="keyword">for</span> a, b in zip(edges[:-1], edges[1:])])
+
+<span class="comment"># combine the three outer bins on each side and include the unplotted tails</span>
+tail = (N - expected[3:-3].sum()) / 2
+left = observed[:3].sum()
+right = observed[-3:].sum()
+obs_high = np.concatenate(([left], observed[3:-3], [right]))
+exp_high = np.concatenate(([tail], expected[3:-3], [tail]))
+
+<span class="comment"># keep 0, 1 and 2 counts separate</span>
+obs_low = np.append(frequency[:3], frequency[3:].sum())
+exp_low = np.append(prediction[:3], len(low) - prediction[:3].sum())
+
+<span class="comment"># display the results of the chi-squared tests</span>
+pd.DataFrame({
+    <span class="string">"Model"</span>: [<span class="string">"Gaussian"</span>, <span class="string">"Poisson"</span>],
+    <span class="string">"Bins"</span>: [len(observed), len(frequency)],
+    <span class="string">"χ²"</span>: [chi_squared(observed, expected), chi_squared(frequency, prediction)],
+    <span class="string">"Grouped bins"</span>: [len(obs_high), len(obs_low)],
+    <span class="string">"Grouped χ²"</span>: [chi_squared(obs_high, exp_high), chi_squared(obs_low, exp_low)]
+}).round(2)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">      Model  Bins    χ²  Grouped bins  Grouped χ²
+0  Gaussian    12  9.88             8        2.05
+1   Poisson     6  6.43             4        0.12</pre>
+      </div>
+    </div>
+    <div class="links">
+      <a class="button" href="../labs/qlab/counting-statistics.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+      <a href="../index.html#counting-statistics">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

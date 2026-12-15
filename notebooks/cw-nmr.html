@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continuous-wave NMR · Notebook | Carter Spreen</title>
+  <meta name="description" content="PHYS 341C / Report 09 / Continuous-wave NMR">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#cw-nmr">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">PHYS 341C / Report 09 / Notebook excerpts</p>
+    <h1>Continuous-wave NMR</h1>
+    <a class="inline" href="../labs/qlab/cw-nmr.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+    <h2>CW NMR resonances</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># load the lab data</span>
+data = pd.read_csv(<span class="string">"data/cw-nmr-resonances.csv"</span>)
+
+<span class="comment"># physical constants</span>
+h = 6.62607015e-34
+mu_N = 5.0507837393e-27
+<span class="comment"># nuclear g-factors</span>
+proton = 5.5856946893
+fluorine = 2.628335 / 0.5
+<span class="comment"># conversion factor</span>
+factor = h * 1e9 / mu_N
+<span class="comment"># reference g-factors for samples</span>
+reference = {<span class="string">"CuSO4"</span>: proton, <span class="string">"PTFE"</span>: fluorine}
+<span class="comment"># extract relevant samples</span>
+samples = data[data[<span class="string">"sample"</span>].isin([<span class="string">"CuSO4"</span>, <span class="string">"PTFE"</span>])]
+<span class="comment"># make one column for each sample</span>
+B = samples.pivot(index=<span class="string">"measurement_index"</span>, columns=<span class="string">"sample"</span>, values=<span class="string">"field_mt"</span>)
+f = samples.pivot(index=<span class="string">"measurement_index"</span>, columns=<span class="string">"sample"</span>, values=<span class="string">"rf_frequency_mhz"</span>)</code></pre>
+    </div>
+    <h2>Measured g-factors</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># fit the original resonance data</span>
+fits = {}
+rows = []
+<span class="keyword">for</span> name in reference:
+    (m, b), cov = np.polyfit(B[name], f[name], 1, cov=<span class="keyword">True</span>)
+    fits[name] = (m, b)
+    g_fit = factor * m
+    error = factor * np.sqrt(cov[0, 0])
+    ref = reference[name]
+    discrepancy = (g_fit - ref) / error
+    rows.append([name, <span class="string">f"{</span>g_fit<span class="string">:.2f} ± {</span>error<span class="string">:.2f}"</span>, round(ref, 4), round(discrepancy, 2)])
+
+<span class="comment"># display the fit results</span>
+pd.DataFrame(rows, columns=[<span class="string">"Sample"</span>, <span class="string">"Measured g"</span>, <span class="string">"Accepted g"</span>, <span class="string">"Discrepancy (σ)"</span>])</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">  Sample   Measured g  Accepted g  Discrepancy (σ)
+0  CuSO4  5.08 ± 0.24      5.5857            -2.13
+1   PTFE  5.29 ± 0.15      5.2567             0.22</pre>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">for</span> name in reference:
+    m, b = fits[name]
+    plt.scatter(B[name], f[name])
+    plt.plot(B[name], m * B[name] + b, label=<span class="string">f"{</span>name<span class="string">}: f = {</span>m<span class="string">:.5f} B {</span>b<span class="string">:+.3f}"</span>)
+
+plt.title(<span class="string">"CW NMR resonances"</span>)
+plt.xlabel(<span class="string">"Magnetic field B (mT)"</span>)
+plt.ylabel(<span class="string">"RF frequency f (MHz)"</span>)
+plt.legend()
+plt.grid()
+plt.savefig(<span class="string">"plots/resonances.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" id="plot" href="../assets/qlab/outputs/cw-nmr-3.png" aria-label="Full size. Linear fits to the CuSO₄ and PTFE resonances."><img src="../assets/qlab/outputs/cw-nmr-3.png" alt="Linear fits to the CuSO₄ and PTFE resonances." width="576" height="454" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Individual g values and systematic error</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># calculate g for each resonance</span>
+g = factor * f / B
+g.round(3)
+
+<span class="comment"># average the seven g values for each sample</span>
+mean_g = g.mean()
+sdom = g.std(ddof=1) / np.sqrt(len(g))
+
+<span class="comment"># estimate one field adjustment for both samples</span>
+offsets = B * (g / reference - 1)
+offset = offsets.to_numpy().mean()
+print(<span class="string">f"Common field adjustment = {</span>offset<span class="string">:+.2f} mT"</span>)
+
+<span class="comment"># recalculate g with the corrected fields</span>
+adjusted_g = factor * f / (B + offset)
+pd.DataFrame({<span class="string">"Mean g"</span>: mean_g, <span class="string">"Adjusted mean g"</span>: adjusted_g.mean(),
+              <span class="string">"Accepted g"</span>: reference}).round(4)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Common field adjustment = +8.64 mT</pre>
+        <pre tabindex="0" aria-label="Saved output">       Mean g  Adjusted mean g  Accepted g
+CuSO4  5.7175           5.5953      5.5857
+PTFE   5.3550           5.2485      5.2567</pre>
+      </div>
+    </div>
+    <div class="links">
+      <a class="button" href="../labs/qlab/cw-nmr.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+      <a href="../index.html#cw-nmr">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

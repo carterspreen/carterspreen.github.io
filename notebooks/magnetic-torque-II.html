@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magnetic torque II · Notebook | Carter Spreen</title>
+  <meta name="description" content="PHYS 341C / Report 05 / Magnetic torque II">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#magnetic-torque-II">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">PHYS 341C / Report 05 / Notebook excerpts</p>
+    <h1>Magnetic torque II</h1>
+    <a class="inline" href="../labs/qlab/magnetic-torque-II.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+    <h2>Moment of inertia</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># load lab data</span>
+setup = pd.read_csv(<span class="string">"data/magnetic-moment-setup.csv"</span>)
+p = pd.read_csv(<span class="string">"data/magnetic-pendulum.csv"</span>, index_col=<span class="string">"trial"</span>)
+s = pd.read_csv(<span class="string">"data/magnetic-precession.csv"</span>, index_col=<span class="string">"trial"</span>)
+
+<span class="comment"># compute ball inertia</span>
+mass = setup.ball_mass_g[0] / 1000
+radius = setup.ball_diameter_m[0] / 2
+I = 2/5 * mass * radius**2
+
+pd.DataFrame({<span class="string">"Mass (g)"</span>: setup.ball_mass_g,
+              <span class="string">"Ball diameter (mm)"</span>: 1000 * setup.ball_diameter_m,
+              <span class="string">"Turns per coil"</span>: setup.turns_per_coil,
+              <span class="string">"Coil radius (m)"</span>: setup.coil_radius_m,
+              <span class="string">"I (kg m²)"</span>: <span class="string">f"{</span>I<span class="string">:.3e}"</span>})</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">   Mass (g)  Ball diameter (mm)  Turns per coil  Coil radius (m)  I (kg m²)
+0    179.96                57.0             200            0.105  5.847e-05</pre>
+      </div>
+    </div>
+    <h2>Oscillations</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># select included pendulum data</span>
+pendulum = p[p.included_in_archive_fit == 1]
+early = p[p.included_in_archive_fit == 0]
+T = pendulum.period_s
+dT = pendulum.period_uncertainty_s
+
+<span class="comment"># show pendulum info</span>
+timing_error = p.period_uncertainty_s.astype(<span class="string">"string"</span>).fillna(<span class="string">"—"</span>)
+pd.DataFrame({<span class="string">"Current (A)"</span>: p.coil_current_a, <span class="string">"B (mT)"</span>: 1000*p.field_t,
+              <span class="string">"T (s)"</span>: p.period_s, <span class="string">"δT (s)"</span>: timing_error}).round(4)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">       Current (A)  B (mT)  T (s) δT (s)
+trial
+1           0.7011  1.2008   2.88      —
+2           0.8010  1.3719   2.60      —
+3           0.9011  1.5433   2.25      —
+4           1.0005  1.7136   2.02      —
+5           1.1007  1.8852   2.00      —
+6           1.2003  2.0558   1.89      —
+7           1.3005  2.2274   1.64   0.25
+8           1.4007  2.3990   1.59   0.25
+9           1.5008  2.5704   1.57   0.25
+10          1.6006  2.7414   1.53   0.25
+11          1.7008  2.9130   1.45   0.25
+12          1.8005  3.0837   1.32   0.25
+13          1.9002  3.2545   1.34   0.25
+14          1.9998  3.4251   1.28   0.25
+15          2.1000  3.5967   1.25   0.25
+16          2.1999  3.7678   1.26   0.25
+17          2.2995  3.9384   1.16   0.25
+18          2.3998  4.1102   1.21   0.25
+19          2.4995  4.2809   1.09   0.25
+20          2.5997  4.4525   1.15   0.25
+21          2.6995  4.6235   1.04   0.25
+22          2.7991  4.7941   1.04   0.25
+23          2.8991  4.9653   1.04   0.25
+24          2.9995  5.1373   1.00   0.25</pre>
+      </div>
+    </div>
+    <h2>Precession</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># show precession data</span>
+Ts = s.spin_period_s
+Tp = s.precession_period_s
+dTs = s.spin_period_uncertainty_s
+dTp = s.precession_period_uncertainty_estimate_s
+
+pd.DataFrame({<span class="string">"Current (A)"</span>: s.coil_current_a, <span class="string">"B (mT)"</span>: 1000*s.field_t,
+              <span class="string">"Spin (s)"</span>: Ts, <span class="string">"δ spin (s)"</span>: dTs,
+              <span class="string">"Precession (s)"</span>: Tp, <span class="string">"δ precession (s)"</span>: dTp}).round(4)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">       Current (A)  B (mT)  Spin (s)  δ spin (s)  Precession (s)  \
+trial
+1           1.0010  1.7144     0.200       0.050          22.970
+2           1.1010  1.8857     0.200       0.050          17.520
+3           1.2000  2.0553     0.200       0.050          17.660
+4           1.3000  2.2265     0.200       0.050          16.540
+5           1.4008  2.3992     0.200       0.050          14.830
+6           1.5005  2.5699     0.171       0.017          13.279
+7           1.6004  2.7410     0.182       0.017          12.200
+8           1.7005  2.9125     0.153       0.017          13.601
+9           1.8001  3.0831     0.165       0.017          11.336
+10          1.9001  3.2543     0.170       0.017           8.165
+11          1.9996  3.4247     0.159       0.017          10.141
+12          2.0997  3.5962     0.136       0.017          11.414
+13          2.2001  3.7681     0.135       0.017          10.649
+14          2.2995  3.9384     0.133       0.017          10.926
+15          2.3998  4.1102     0.128       0.017          10.244
+16          2.4995  4.2809     0.131       0.017           9.534
+17          2.5999  4.4529     0.110       0.017          10.069
+18          2.7991  4.7941     0.110       0.017           9.780
+19          2.8990  4.9652     0.111       0.017           8.900
+20          2.9996  5.1375     0.120       0.017           8.963
+
+       δ precession (s)
+trial
+1                  0.15
+2                  0.15
+3                  0.15
+4                  0.15
+5                  0.15
+6                  0.15
+7                  0.15
+8                  0.15
+9                  0.15
+10                 0.15
+11                 0.15
+12                 0.15
+13                 0.15
+14                 0.15
+15                 0.15
+16                 0.15
+17                 0.15
+18                 0.15
+19                 0.15
+20                 0.15</pre>
+      </div>
+    </div>
+    <h2>Magnetic moment from oscillation</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># compute oscillation times squared and their uncertainties</span>
+K = 4 * np.pi**2 * I
+x_osc = 1 / pendulum.field_t
+y_osc = T**2
+dy_osc = 2 * T * dT
+
+<span class="comment"># fit with an intercept</span>
+(m_osc, b_osc), cov = np.polyfit(x_osc, y_osc, 1, w=1/dy_osc, cov=<span class="string">"unscaled"</span>)
+fit_osc = K / m_osc
+dfit_osc = K * np.sqrt(cov[0, 0]) / m_osc**2
+
+<span class="comment"># trial moments and SDOM</span>
+mu_osc = K * x_osc / y_osc
+dmu_osc = mu_osc * dy_osc / y_osc
+mean_osc = mu_osc.mean()
+sdom_osc = mu_osc.std(ddof=1) / np.sqrt(len(mu_osc))</code></pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># plot oscillation data and fit</span>
+plt.figure(figsize=(10, 4))
+plt.subplot(1, 2, 1)
+plt.errorbar(x_osc, y_osc, yerr=dy_osc, fmt=<span class="string">"."</span>, capsize=2)
+plt.plot(x_osc, m_osc*x_osc + b_osc, label=<span class="string">f"y = {</span>m_osc<span class="string">:.5f}/B {</span>b_osc<span class="string">:+.3f}"</span>)
+plt.scatter(1/early.field_t, early.period_s**2, facecolors=<span class="string">"none"</span>,
+            edgecolors=<span class="string">"gray"</span>, label=<span class="string">"Trials 1–6 (excluded)"</span>)
+plt.title(<span class="string">"Oscillation data and fit"</span>)
+plt.xlabel(<span class="string">"Inverse field (1/T)"</span>)
+plt.ylabel(<span class="string">"T² (s²)"</span>)
+plt.legend()
+
+<span class="comment"># plot trial moments</span>
+plt.subplot(1, 2, 2)
+plt.errorbar(pendulum.index, mu_osc, yerr=dmu_osc, fmt=<span class="string">"o"</span>, capsize=3)
+plt.axhline(mean_osc, color=<span class="string">"red"</span>, label=<span class="string">f"Mean = {</span>mean_osc<span class="string">:.3f}"</span>)
+plt.axhspan(mean_osc-sdom_osc, mean_osc+sdom_osc, color=<span class="string">"red"</span>, alpha=0.2,
+            label=<span class="string">f"SDOM = {</span>sdom_osc<span class="string">:.3f}"</span>)
+plt.title(<span class="string">"Moment from oscillation"</span>)
+plt.xlabel(<span class="string">"Trial"</span>)
+plt.xticks(pendulum.index[::2])
+plt.ylabel(<span class="string">"Magnetic moment (A m²)"</span>)
+plt.legend()
+plt.tight_layout()
+plt.savefig(<span class="string">"plots/Oscillation.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" href="../assets/qlab/outputs/magnetic-torque-II-8.png" aria-label="Full size. Oscillation fit and magnetic moment by trial."><img src="../assets/qlab/outputs/magnetic-torque-II-8.png" alt="Oscillation fit and magnetic moment by trial." width="990" height="390" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Magnetic moment from precession</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># compute the product of the two periods and its uncertainty</span>
+x_prec = 1 / s.field_t
+y_prec = Ts * Tp
+dy_prec = np.hypot(Tp*dTs, Ts*dTp)
+
+<span class="comment"># fit with an intercept</span>
+(m_prec, b_prec), cov = np.polyfit(x_prec, y_prec, 1, w=1/dy_prec, cov=<span class="string">"unscaled"</span>)
+fit_prec = K / m_prec
+dfit_prec = K * np.sqrt(cov[0, 0]) / m_prec**2
+
+<span class="comment"># trial moments and SDOM</span>
+mu_prec = K * x_prec / y_prec
+dmu_prec = mu_prec * dy_prec / y_prec
+mean_prec = mu_prec.mean()
+sdom_prec = mu_prec.std(ddof=1) / np.sqrt(len(mu_prec))</code></pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># plot precession data and fit</span>
+plt.figure(figsize=(10, 4))
+plt.subplot(1, 2, 1)
+plt.errorbar(x_prec, y_prec, yerr=dy_prec, fmt=<span class="string">"."</span>, capsize=2)
+plt.plot(x_prec, m_prec*x_prec + b_prec, label=<span class="string">f"y = {</span>m_prec<span class="string">:.5f}/B {</span>b_prec<span class="string">:+.3f}"</span>)
+plt.title(<span class="string">"Precession data and fit"</span>)
+plt.xlabel(<span class="string">"Inverse field (1/T)"</span>)
+plt.ylabel(<span class="string">"$T_s T_p$ (s²)"</span>)
+plt.legend()
+
+<span class="comment"># plot trial moments</span>
+plt.subplot(1, 2, 2)
+plt.errorbar(s.index, mu_prec, yerr=dmu_prec, fmt=<span class="string">"o"</span>, capsize=3)
+plt.axhline(mean_prec, color=<span class="string">"red"</span>, label=<span class="string">f"Mean = {</span>mean_prec<span class="string">:.3f}"</span>)
+plt.axhspan(mean_prec-sdom_prec, mean_prec+sdom_prec, color=<span class="string">"red"</span>, alpha=0.2,
+            label=<span class="string">f"SDOM = {</span>sdom_prec<span class="string">:.3f}"</span>)
+plt.title(<span class="string">"Moment from precession"</span>)
+plt.xlabel(<span class="string">"Trial"</span>)
+plt.xticks(s.index[::2])
+plt.ylabel(<span class="string">"Magnetic moment (A m²)"</span>)
+plt.legend()
+plt.tight_layout()
+plt.savefig(<span class="string">"plots/Precession.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" id="plot" href="../assets/qlab/outputs/magnetic-torque-II-11.png" aria-label="Full size. Precession fit and magnetic moment by trial with the mean and its uncertainty."><img src="../assets/qlab/outputs/magnetic-torque-II-11.png" alt="Precession fit and magnetic moment by trial with the mean and its uncertainty." width="990" height="390" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Results</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># compare methods</span>
+pd.DataFrame({<span class="string">"Method"</span>: [<span class="string">"Oscillation"</span>, <span class="string">"Precession"</span>],
+              <span class="string">"Fit μ (A m²)"</span>: [<span class="string">f"{</span>fit_osc<span class="string">:.2f} ± {</span>dfit_osc<span class="string">:.2f}"</span>,
+                               <span class="string">f"{</span>fit_prec<span class="string">:.3f} ± {</span>dfit_prec<span class="string">:.3f}"</span>],
+              <span class="string">"Mean μ ± SDOM (A m²)"</span>: [<span class="string">f"{</span>mean_osc<span class="string">:.3f} ± {</span>sdom_osc<span class="string">:.3f}"</span>,
+                                       <span class="string">f"{</span>mean_prec<span class="string">:.3f} ± {</span>sdom_prec<span class="string">:.3f}"</span>]})</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">        Method   Fit μ (A m²) Mean μ ± SDOM (A m²)
+0  Oscillation    0.33 ± 0.10        0.408 ± 0.008
+1   Precession  0.335 ± 0.036        0.399 ± 0.013</pre>
+      </div>
+    </div>
+    <div class="links">
+      <a class="button" href="../labs/qlab/magnetic-torque-II.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+      <a href="../index.html#magnetic-torque-II">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

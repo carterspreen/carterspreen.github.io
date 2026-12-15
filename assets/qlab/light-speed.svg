@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 248" font-family="Arial, sans-serif" font-size="16" fill="#283652">
+<title>Pulse delay vs. round-trip distance</title>
+<rect width="480" height="248" fill="#f3f6fc"/>
+<path d="M60.0,167.8 448.0,167.8" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="172.837" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">2.5</text>
+<path d="M60.0,141.5 448.0,141.5" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="146.51" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">3.0</text>
+<path d="M60.0,115.2 448.0,115.2" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="120.184" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">3.5</text>
+<path d="M60.0,88.9 448.0,88.9" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="93.8571" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">4.0</text>
+<path d="M60.0,62.5 448.0,62.5" fill="none" stroke="#d5ddeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="67.5306" text-anchor="end" font-size="15" fill="#505f7c" font-weight="400">4.5</text>
+<text x="82.8235" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">1.4</text>
+<text x="196.941" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">1.6</text>
+<text x="311.059" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">1.8</text>
+<text x="425.176" y="204" text-anchor="middle" font-size="15" fill="#505f7c" font-weight="400">2.0</text>
+<text x="255" y="232" text-anchor="middle" font-size="16" fill="#283652" font-weight="700">Round-trip distance (m)</text>
+<text x="25" y="30" text-anchor="start" font-size="16" fill="#283652" font-weight="700">Delay (ns)</text>
+<path d="M82.8,171.2 425.2,68.2" fill="none" stroke="#3057ed" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82.8" cy="167.8" r="7.3" fill="white"/>
+<circle cx="82.8" cy="167.8" r="5.8" fill="#3057ed"/>
+<circle cx="139.9" cy="151.5" r="7.3" fill="white"/>
+<circle cx="139.9" cy="151.5" r="5.8" fill="#3057ed"/>
+<circle cx="196.9" cy="138.9" r="7.3" fill="white"/>
+<circle cx="196.9" cy="138.9" r="5.8" fill="#3057ed"/>
+<circle cx="254.0" cy="122.6" r="7.3" fill="white"/>
+<circle cx="254.0" cy="122.6" r="5.8" fill="#3057ed"/>
+<circle cx="311.1" cy="110.4" r="7.3" fill="white"/>
+<circle cx="311.1" cy="110.4" r="5.8" fill="#3057ed"/>
+<circle cx="368.1" cy="85.7" r="7.3" fill="white"/>
+<circle cx="368.1" cy="85.7" r="5.8" fill="#3057ed"/>
+<circle cx="425.2" cy="61.0" r="7.3" fill="white"/>
+<circle cx="425.2" cy="61.0" r="5.8" fill="#3057ed"/>
+<text x="450" y="30" text-anchor="end" font-size="16" fill="#3057ed" font-weight="700">c = (3.07 ± 0.18) × 10⁸ m/s</text>
+</svg>

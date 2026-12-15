@@ -31,6 +31,10 @@ pre {
 code { font: inherit; }
 pre:not(:last-child) { border-bottom-right-radius: 0; border-bottom-left-radius: 0; }
 .output { border-top: 1px solid var(--line); border-radius: 0 0 .85rem .85rem; background: var(--paper); }
+.output pre { background: transparent; }
+.plot { display: block; padding: 1rem; cursor: zoom-in; }
+.plot img { margin-inline: auto; }
+.cell + .links { margin-top: 2rem; }
 .keyword { color: #5a2db3; font-weight: bold; }
 .string { color: #03695f; }
 .comment { color: #53627d; }

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gamma-ray attenuation · Notebook | Carter Spreen</title>
+  <meta name="description" content="PHYS 341C / Report 07 / Gamma-ray attenuation">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#attenuation">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">PHYS 341C / Report 07 / Notebook excerpts</p>
+    <h1>Gamma-ray attenuation</h1>
+    <a class="inline" href="../labs/qlab/attenuation.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+    <h2>Co-60 attenuation in lead</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># load the laboratory data</span>
+data = pd.read_csv(<span class="string">"data/attenuation-counts.csv"</span>)
+lead = data[data.absorber == <span class="string">"lead"</span>]
+errors = pd.read_csv(<span class="string">"data/attenuation-peak-uncertainties.csv"</span>)
+
+<span class="comment"># one column for each Co-60 peak</span>
+counts = lead.pivot(index=<span class="string">"total_absorber_thickness_mm"</span>, columns=<span class="string">"peak_number"</span>,
+                    values=<span class="string">"net_counts"</span>)
+<span class="comment"># convert plate thickness to cm</span>
+x = counts.index.to_numpy() / 10  <span class="comment"># mm to cm</span>
+<span class="comment"># peak energies in MeV</span>
+peaks = lead.groupby(<span class="string">"peak_number"</span>).peak_energy_ev_as_written.first() / 1e6
+<span class="comment"># uncertainties in counts</span>
+dN = errors.set_index(<span class="string">"peak_number"</span>).net_count_uncertainty_counts</code></pre>
+    </div>
+    <h2>Linear fit</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># linearize the data</span>
+y = np.log(counts)
+dy = dN / counts
+
+<span class="comment"># fit lines to both peaks</span>
+fits = {}
+<span class="keyword">for</span> peak in [1, 2]:
+    (m, b), cov = np.polyfit(x, y[peak], 1, w=1/dy[peak], cov=<span class="keyword">True</span>)
+    dm, db = np.sqrt(np.diag(cov))
+    fits[peak] = m, b, dm, db
+fig, (left, right) = plt.subplots(1, 2, figsize=(10, 4))
+
+<span class="comment"># plot the data</span>
+<span class="keyword">for</span> peak, color in [(1, <span class="string">"tab:blue"</span>), (2, <span class="string">"tab:orange"</span>)]:
+    label = <span class="string">f"{</span>peaks[peak]<span class="string">:.4f} MeV"</span>
+    left.errorbar(x, counts[peak], yerr=dN[peak], fmt=<span class="string">"o"</span>, color=color,
+                  markersize=4, capsize=4, label=label)
+
+    m, b, dm, db = fits[peak]
+    right.errorbar(x, y[peak], yerr=dy[peak], fmt=<span class="string">"o"</span>, color=color,
+                   markersize=4, capsize=4)
+    line = <span class="string">f"{</span>label<span class="string">}: ln N = {</span>b<span class="string">:.2f} {</span>m<span class="string">:+.3f}x"</span>
+    right.plot(x, m*x + b, color=color, label=line)
+
+<span class="comment"># set titles and labels</span>
+left.set_title(<span class="string">"Co-60 attenuation (original)"</span>)
+left.set_xlabel(<span class="string">"Lead thickness (cm)"</span>)
+left.set_ylabel(<span class="string">"N"</span>)
+right.set_title(<span class="string">"Co-60 attenuation (linearized)"</span>)
+right.set_xlabel(<span class="string">"Lead thickness x (cm)"</span>)
+right.set_ylabel(<span class="string">"ln(N)"</span>)
+left.legend()
+right.legend()
+fig.tight_layout()
+plt.savefig(<span class="string">"plots/lead-attenuation.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" id="plot" href="../assets/qlab/outputs/attenuation-3.png" aria-label="Full size. Co-60 photopeak counts and their natural logarithms vs. lead thickness."><img src="../assets/qlab/outputs/attenuation-3.png" alt="Co-60 photopeak counts and their natural logarithms vs. lead thickness." width="990" height="390" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Linear interpolation</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># NIST mass attenuation data</span>
+energy = np.array([0.60, 0.80, 1.00, 1.25, 1.50])
+mass_coeff = np.array([0.1248, 0.08870, 0.07102, 0.05876, 0.05222])
+
+<span class="comment"># Cs-137, then the two Co-60 peaks</span>
+energies = [0.6616, peaks[1], peaks[2]]
+<span class="comment"># interpolate NIST data for these energies</span>
+reference = np.interp(energies, energy, mass_coeff)
+
+<span class="comment"># display as table</span>
+pd.DataFrame({<span class="string">"Energy (MeV)"</span>: energies, <span class="string">"μ (cm²/g)"</span>: reference.round(5)})</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">   Energy (MeV)  μ (cm²/g)
+0        0.6616    0.11368
+1        1.1732    0.06253
+2        1.3325    0.05660</pre>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># Plot NIST data and interpolated points</span>
+plt.plot(energy, mass_coeff, <span class="string">"o-"</span>, label=<span class="string">"NIST lead data"</span>)
+plt.scatter(energies, reference, color=<span class="string">"red"</span>, zorder=3)
+<span class="keyword">for</span> E, value in zip(energies, reference):
+    plt.text(E + 0.02, value + 0.003, <span class="string">f"{</span>E<span class="string">:.4f} MeV"</span>)
+
+<span class="comment"># Configure plot</span>
+plt.xlim(0.55, 1.6)
+plt.xlabel(<span class="string">"Photon energy E (MeV)"</span>)
+plt.ylabel(<span class="string">"μ (cm²/g)"</span>)
+plt.title(<span class="string">"Linear interpolation for lead"</span>)
+plt.grid()
+plt.legend()
+plt.savefig(<span class="string">"plots/lead-interpolation.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" href="../assets/qlab/outputs/attenuation-6.png" aria-label="Full size. Interpolated mass attenuation coefficients for lead at three photon energies."><img src="../assets/qlab/outputs/attenuation-6.png" alt="Interpolated mass attenuation coefficients for lead at three photon energies." width="587" height="454" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Mass attenuation coefficients</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># lead density</span>
+rho = 11.3
+
+<span class="comment"># compute mass attenuation from fits</span>
+rows = []
+<span class="keyword">for</span> peak in [1, 2]:
+    <span class="comment"># get fit parameters for this peak</span>
+    m, b, dm, db = fits[peak]
+    <span class="comment"># compute alpha from slope</span>
+    alpha = -m
+    <span class="comment"># compute mass attenuation</span>
+    mu = alpha / rho
+    <span class="comment"># percent difference from NIST</span>
+    difference = 100 * (mu / reference[peak] - 1)
+    <span class="comment"># store row for table</span>
+    rows.append([peaks[peak], <span class="string">f"{</span>b<span class="string">:.2f} ± {</span>db<span class="string">:.2f}"</span>, <span class="string">f"{</span>alpha<span class="string">:.3f} ± {</span>dm<span class="string">:.3f}"</span>,
+                 <span class="string">f"{</span>mu<span class="string">:.4f} ± {</span>dm/rho<span class="string">:.4f}"</span>, round(reference[peak], 5),
+                 round(difference, 1)])
+
+<span class="comment"># show table of results</span>
+pd.DataFrame(rows, columns=[<span class="string">"Energy (MeV)"</span>, <span class="string">"Intercept"</span>, <span class="string">"α (1/cm)"</span>, <span class="string">"μ (cm²/g)"</span>,
+                            <span class="string">"NIST (cm²/g)"</span>, <span class="string">"Difference (%)"</span>])</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">   Energy (MeV)    Intercept       α (1/cm)        μ (cm²/g)  NIST (cm²/g)  \
+0        1.1732  8.06 ± 0.05  0.607 ± 0.063  0.0538 ± 0.0056       0.06253
+1        1.3325  7.95 ± 0.04  0.604 ± 0.046  0.0535 ± 0.0041       0.05660
+
+   Difference (%)
+0           -14.0
+1            -5.6</pre>
+      </div>
+    </div>
+    <div class="links">
+      <a class="button" href="../labs/qlab/attenuation.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+      <a href="../index.html#attenuation">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

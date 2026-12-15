@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electron charge-to-mass ratio · Notebook | Carter Spreen</title>
+  <meta name="description" content="PHYS 341C / Report 03 / Electron charge-to-mass ratio">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#charge-mass">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">PHYS 341C / Report 03 / Notebook excerpts</p>
+    <h1>Electron charge-to-mass ratio</h1>
+    <a class="inline" href="../labs/qlab/charge-mass.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+    <h2>Helmholtz coils</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+<span class="keyword">from</span> scipy.optimize <span class="keyword">import</span> curve_fit
+
+<span class="comment"># read setup data</span>
+setup = pd.read_csv(<span class="string">"data/charge-mass-setup.csv"</span>).iloc[0]
+mu0 = 1.25663706127e-6  <span class="comment"># T m/A</span>
+<span class="comment"># coil parameters</span>
+N = setup.turns_per_coil
+D = (setup.outer_coil_diameter_cm + setup.inner_coil_diameter_cm) / 2
+dD = setup.coil_diameter_uncertainty_estimate_mm / np.sqrt(2)
+R = D / 2 / 100  <span class="comment"># cm to m</span>
+dR = dD / 2 / 1000  <span class="comment"># mm to m</span>
+<span class="comment"># print coil radius</span>
+print(<span class="string">f"Mean radius = {</span>R*1000<span class="string">:.2f} ± {</span>dR*1000<span class="string">:.2f} mm"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Mean radius = 108.75 ± 0.53 mm</pre>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># function for coil field</span>
+<span class="keyword">def</span> coil(x):
+    <span class="keyword">return</span> mu0 * N * R**2 / (2 * (R**2 + x**2)**1.5)
+
+<span class="comment"># plot fields for different spacings</span>
+x = np.linspace(-R, R, 301)
+<span class="keyword">for</span> spacing in [1, 1.01, 1.10]:
+    a = spacing * R / 2
+    B = coil(x-a) + coil(x+a)
+    plt.plot(x*100, B*1000, label=<span class="string">f"Separation = {</span>spacing<span class="string">:.2f} R"</span>)
+
+<span class="comment"># configure plot</span>
+plt.title(<span class="string">"Field at the center of the coils (1 A)"</span>)
+plt.xlabel(<span class="string">"Distance from midpoint (cm)"</span>)
+plt.ylabel(<span class="string">"Magnetic field (mT)"</span>)
+plt.grid()
+plt.legend()
+plt.savefig(<span class="string">"plots/coil-fields.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" id="plot" href="../assets/qlab/outputs/charge-mass-2.png" aria-label="Full size. Magnetic field at three coil separations, R, 1.01R and 1.10R."><img src="../assets/qlab/outputs/charge-mass-2.png" alt="Magnetic field at three coil separations, R, 1.01R and 1.10R." width="576" height="454" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Beam deflection</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># load lab data</span>
+trials = pd.read_csv(<span class="string">"data/charge-mass-trials.csv"</span>)
+V = trials.accelerating_voltage_v
+points = pd.read_csv(<span class="string">"data/charge-mass-trajectories.csv"</span>)
+offset = pd.read_csv(<span class="string">"data/charge-mass-beam-offset.csv"</span>)
+points = points.merge(offset, on=[<span class="string">"point_index"</span>, <span class="string">"x_cm"</span>])
+
+<span class="comment"># compute y positions</span>
+points[<span class="string">"x"</span>] = points.x_cm * 10  <span class="comment"># mm</span>
+up = points.y_minus_mm - points.zero_field_y_mm
+down = points.y_plus_mm - points.zero_field_y_mm
+points[<span class="string">"y"</span>] = (up - down) / 2
+points[<span class="string">"dy"</span>] = np.hypot(points.y_plus_uncertainty_mm, points.y_minus_uncertainty_mm) / 2</code></pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># fit arcs to trajectories</span>
+<span class="keyword">def</span> arc(x, r, x0, y0):
+    <span class="keyword">return</span> y0 - np.sqrt(r**2 - (x-x0)**2)
+
+radii = []
+errors = []
+curves = []
+line = np.linspace(20, 100)
+
+<span class="comment"># fit each voltage separately</span>
+<span class="keyword">for</span> voltage in V:
+    group = points[points.accelerating_voltage_v == voltage]
+    fit, cov = curve_fit(arc, group.x, group.y, p0=[250, -10, 250],
+                         sigma=group.dy, absolute_sigma=<span class="keyword">True</span>)
+    r, x0, y0 = fit
+    radii.append(r)
+    errors.append(np.sqrt(cov[0, 0]))
+    curves.append(arc(line, r, x0, y0))
+
+<span class="comment"># plot fitted arcs</span>
+plt.figure(figsize=(9, 5))
+plt.suptitle(<span class="string">"Electron trajectories   y = y₀ − √(r² − (x − x₀)²)"</span>)
+
+<span class="comment"># plot each voltage separately</span>
+<span class="keyword">for</span> i, voltage in enumerate(V):
+    group = points[points.accelerating_voltage_v == voltage]
+    plt.subplot(2, 3, i+1)
+    plt.errorbar(group.x, group.y, yerr=group.dy, fmt=<span class="string">"."</span>, capsize=3)
+    plt.plot(line, curves[i])
+    plt.title(<span class="string">f"{</span>voltage<span class="string">} V"</span>)
+    plt.xlabel(<span class="string">"x (mm)"</span>)
+    plt.ylabel(<span class="string">"y (mm)"</span>)
+
+<span class="comment"># finalize plot</span>
+plt.tight_layout()
+plt.savefig(<span class="string">"plots/trajectories.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" href="../assets/qlab/outputs/charge-mass-6.png" aria-label="Full size. Corrected beam positions and fitted trajectories from 1,000 V to 3,000 V."><img src="../assets/qlab/outputs/charge-mass-6.png" alt="Corrected beam positions and fitted trajectories from 1,000 V to 3,000 V." width="888" height="495" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Charge-to-mass ratio</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># compute charge-mass ratio</span>
+dV = 1  <span class="comment"># V</span>
+<span class="comment"># currents and fields</span>
+I = (trials.current_plus_a - trials.current_minus_a) / 2
+dI = setup.current_uncertainty_a / np.sqrt(2)
+B = (4/5)**1.5 * mu0 * N * I / R
+dB = B * np.hypot(dI/I, dR/R)
+<span class="comment"># radii and errors</span>
+r = np.array(radii) / 1000  <span class="comment"># mm to m</span>
+dr = np.array(errors) / 1000
+<span class="comment"># compute charge-mass ratio</span>
+ratio = 2 * V / (B*r)**2 / 1e11  <span class="comment"># in units of 10¹¹ C/kg</span>
+random_error = ratio * np.sqrt((dV/V)**2 + (2*dI/I)**2 + (2*dr/r)**2)
+d_ratio = np.hypot(random_error, 2*ratio*dR/R)</code></pre>
+    </div>
+    <h2>Mean and comparison</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># compute mean and error of charge-mass ratio</span>
+mean = ratio.mean()
+sdom = ratio.std(ddof=1) / np.sqrt(len(ratio))
+random_mean = np.sqrt(np.sum(random_error**2)) / len(ratio)
+error = np.hypot(random_mean, 2*mean*dR/R)
+
+<span class="comment"># build table of results</span>
+rows = []
+<span class="keyword">for</span> i in range(len(V)):
+    rows.append([<span class="string">f"{</span>V[i]<span class="string">} ± {</span>dV<span class="string">}"</span>, <span class="string">f"{</span>I[i]*1000<span class="string">:.2f} ± {</span>dI*1000<span class="string">:.2f}"</span>,
+                 <span class="string">f"{</span>B[i]*1000<span class="string">:.4f} ± {</span>dB[i]*1000<span class="string">:.4f}"</span>,
+                 <span class="string">f"{</span>radii[i]<span class="string">:.0f} ± {</span>errors[i]<span class="string">:.0f}"</span>,
+                 <span class="string">f"{</span>ratio[i]<span class="string">:.2f} ± {</span>d_ratio[i]<span class="string">:.2f}"</span>])
+rows.append([<span class="string">"Mean ± SDOM"</span>, <span class="string">""</span>, <span class="string">""</span>, <span class="string">""</span>, <span class="string">f"{</span>mean<span class="string">:.2f} ± {</span>sdom<span class="string">:.2f}"</span>])
+pd.DataFrame(rows, columns=[<span class="string">"V (V)"</span>, <span class="string">"I (mA)"</span>, <span class="string">"B (mT)"</span>, <span class="string">"r (mm)"</span>, <span class="string">"e/m (10¹¹ C/kg)"</span>])</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">         V (V)         I (mA)           B (mT)    r (mm) e/m (10¹¹ C/kg)
+0     1000 ± 1  360.80 ± 0.14  0.3789 ± 0.0019  263 ± 12     2.02 ± 0.19
+1     1500 ± 1  441.05 ± 0.14  0.4631 ± 0.0023  265 ± 24     1.99 ± 0.37
+2     2000 ± 1  510.55 ± 0.14  0.5361 ± 0.0026  269 ± 25     1.93 ± 0.36
+3     2500 ± 1  570.50 ± 0.14  0.5991 ± 0.0029  255 ± 29     2.13 ± 0.48
+4     3000 ± 1  630.80 ± 0.14  0.6624 ± 0.0032  234 ± 34     2.49 ± 0.72
+5  Mean ± SDOM                                               2.11 ± 0.10</pre>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># print final results</span>
+print(<span class="string">f"Propagated uncertainty in the mean = {</span>error<span class="string">:.2f} × 10¹¹ C/kg"</span>)
+print(<span class="string">f"Difference from accepted e/m = {</span>(mean - 1.76)/error<span class="string">:.2f} σ"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Propagated uncertainty in the mean = 0.21 × 10¹¹ C/kg
+Difference from accepted e/m = 1.72 σ</pre>
+      </div>
+    </div>
+    <div class="links">
+      <a class="button" href="../labs/qlab/charge-mass.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+      <a href="../index.html#charge-mass">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

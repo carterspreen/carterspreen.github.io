@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gamma-ray spectrum · Notebook | Carter Spreen</title>
+  <meta name="description" content="PHYS 341C / Report 08 / Gamma-ray spectrum">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#gamma-spectrum">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">PHYS 341C / Report 08 / Notebook excerpts</p>
+    <h1>Gamma-ray spectrum</h1>
+    <a class="inline" href="../labs/qlab/gamma-spectrum.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+    <h2>Cs-137 scintillation pulses</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># display Cs-137 pulses</span>
+plt.figure(figsize=(8, 5))
+plt.imshow(plt.imread(<span class="string">"images/Cs-137.png"</span>), interpolation=<span class="string">"none"</span>)
+plt.axis(<span class="string">"off"</span>)
+plt.title(<span class="string">"Cs-137 scintillation pulses"</span>)
+plt.savefig(<span class="string">"plots/cs-pulses.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" href="../assets/qlab/outputs/gamma-spectrum-1.png" aria-label="Full size. Oscilloscope traces of Cs-137 scintillation pulses."><img src="../assets/qlab/outputs/gamma-spectrum-1.png" alt="Oscilloscope traces of Cs-137 scintillation pulses." width="632" height="426" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Energy calibration</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># load lab data</span>
+peaks = pd.read_csv(<span class="string">"data/gamma-spectrum-peaks.csv"</span>)
+<span class="comment"># clean lab data</span>
+known = peaks[peaks.source != <span class="string">"Unknown"</span>]
+<span class="comment"># extract relevant columns</span>
+E = known.reference_energy_kev
+channel = known.centroid_channel
+<span class="comment"># compute channel uncertainty (from MCA software manual)</span>
+dc = known.width_input_channel / 2.35
+
+<span class="comment"># fit channel vs energy</span>
+(m, b), cov = np.polyfit(E, channel, 1, w=1/dc, cov=<span class="string">"unscaled"</span>)
+dm, db = np.sqrt(np.diag(cov))
+
+<span class="comment"># define energy conversion function</span>
+<span class="keyword">def</span> energy(channel):
+    <span class="keyword">return</span> (channel - b) / m
+
+<span class="comment"># print fit results</span>
+print(<span class="string">f"Slope = {</span>m<span class="string">:.4f} ± {</span>dm<span class="string">:.4f} channels/keV"</span>)
+print(<span class="string">f"Intercept = {</span>b<span class="string">:.1f} ± {</span>db<span class="string">:.1f} channels"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Slope = 0.3446 ± 0.0089 channels/keV
+Intercept = 6.6 ± 6.8 channels</pre>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># plot calibration curve</span>
+x = np.linspace(250, 1450)
+plt.plot(x, m*x + b, label=<span class="string">f"Channel = {</span>m<span class="string">:.4f} E {</span>b<span class="string">:+.2f}"</span>)
+plt.errorbar(E, channel, yerr=dc, fmt=<span class="string">"o"</span>, capsize=4)
+<span class="comment"># label peaks</span>
+<span class="keyword">for</span> source, keV, ch in zip(known.source, E, channel):
+    plt.text(keV, ch + 22, source, ha=<span class="string">"center"</span>)
+
+<span class="comment"># configure plot</span>
+plt.ylim(80, 535)
+plt.title(<span class="string">"Gamma-ray energy calibration"</span>)
+plt.xlabel(<span class="string">"Energy E (keV)"</span>)
+plt.ylabel(<span class="string">"Peak channel"</span>)
+plt.grid()
+plt.legend()
+plt.savefig(<span class="string">"plots/calibration.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" href="../assets/qlab/outputs/gamma-spectrum-4.png" aria-label="Full size. MCA calibration using Ba-133, Cs-137 and Co-60."><img src="../assets/qlab/outputs/gamma-spectrum-4.png" alt="MCA calibration using Ba-133, Cs-137 and Co-60." width="572" height="454" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Compton edge and photopeak</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># compute Compton edges and photopeak</span>
+cs = known[known.source == <span class="string">"Cs-137"</span>].iloc[0]
+photon = cs.reference_energy_kev
+
+<span class="comment"># scattered photon energies</span>
+<span class="comment"># cos(90°) = 0 and cos(180°) = -1</span>
+scattered_90 = photon / (1 + photon/511)
+backscatter = photon / (1 + 2*photon/511)
+continuum = photon - scattered_90
+edge = photon - backscatter
+<span class="comment"># photopeak energy in keV</span>
+photopeak = energy(cs.centroid_channel)</code></pre>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># load settings</span>
+settings = pd.read_csv(<span class="string">"data/gamma-spectrum-settings.csv"</span>).iloc[0]
+<span class="comment"># compute feature channels</span>
+energies = np.array([backscatter, continuum, edge, photopeak])
+feature_channels = m * energies + b
+
+<span class="comment"># make table of features</span>
+pd.DataFrame({
+    <span class="string">"Feature"</span>: [<span class="string">"Backscatter"</span>, <span class="string">"Continuum (90°)"</span>, <span class="string">"Compton edge"</span>, <span class="string">"Cs-137 centroid"</span>],
+    <span class="string">"Energy (keV)"</span>: energies.round(1),
+    <span class="string">"Channel"</span>: feature_channels.round(1),
+    <span class="string">"Est. pulse (V)"</span>: (feature_channels * settings.volts_per_channel).round(2)
+})</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">           Feature  Energy (keV)  Channel  Est. pulse (V)
+0      Backscatter         184.3     70.1            1.37
+1  Continuum (90°)         373.3    135.2            2.64
+2     Compton edge         477.3    171.0            3.34
+3  Cs-137 centroid         661.7    234.6            4.58</pre>
+      </div>
+    </div>
+    <h2>Cs-137 spectrum</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># extract counts from image</span>
+image = plt.imread(<span class="string">"images/Cs-preview.bmp"</span>)
+plot = image[84:851, 11:1585]  <span class="comment"># inside the MCA axes</span>
+height, width = plot.shape[:2]
+
+<span class="comment"># read the colored height at the center of each channel</span>
+n = int(settings.channel_count)
+channels = np.arange(n)
+pixel = ((channels + 0.5) * width / n).astype(int)
+slices = plot[:, pixel]
+red = np.all(slices == [255, 0, 0], axis=2)
+cyan = np.all(slices == [0, 255, 255], axis=2)
+counts = (red | cyan).sum(axis=0) * 7182 / height
+
+print(<span class="string">f"Channel 234: ~{</span>counts[234]<span class="string">:.0f} counts from the image, 4230 on the MCA"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Channel 234: ~4186 counts from the image, 4230 on the MCA</pre>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># plot spectrum</span>
+plt.figure(figsize=(9, 5))
+plt.plot(energy(channels), counts, linewidth=1)
+arrow = {<span class="string">"arrowstyle"</span>: <span class="string">"-&gt;"</span>}
+plt.annotate(<span class="string">"X-ray region (clipped)"</span>, (19, 6900), (90, 6900), arrowprops=arrow)
+plt.annotate(<span class="string">f"Backscatter ({</span>backscatter<span class="string">:.0f} keV)"</span>, (backscatter, 1300),
+             (60, 3200), arrowprops=arrow)
+plt.annotate(<span class="string">f"Compton continuum\n{</span>continuum<span class="string">:.0f} keV at θ = 90°"</span>, (continuum, 800),
+             (235, 1970), arrowprops=arrow)
+plt.annotate(<span class="string">f"Compton edge ({</span>edge<span class="string">:.0f} keV)"</span>, (edge, 370),
+             (370, 3300), arrowprops=arrow)
+plt.annotate(<span class="string">f"Photopeak ({</span>photopeak<span class="string">:.0f} keV)"</span>, (photopeak, 4300),
+             (565, 5550), arrowprops=arrow)
+plt.xlim(0, 900)
+plt.ylim(0, 7600)
+plt.xlabel(<span class="string">"Energy (keV)"</span>)
+plt.ylabel(<span class="string">"Approximate counts per channel"</span>)
+plt.title(<span class="string">"Cs-137 spectrum from the MCA display"</span>)
+plt.savefig(<span class="string">"plots/cs-spectrum.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" id="plot" href="../assets/qlab/outputs/gamma-spectrum-11.png" aria-label="Full size. Calibrated Cs-137 spectrum with a photopeak at 662 keV."><img src="../assets/qlab/outputs/gamma-spectrum-11.png" alt="Calibrated Cs-137 spectrum with a photopeak at 662 keV." width="796" height="469" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="links">
+      <a class="button" href="../labs/qlab/gamma-spectrum.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+      <a href="../index.html#gamma-spectrum">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

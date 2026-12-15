@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magnetic torque I · Notebook | Carter Spreen</title>
+  <meta name="description" content="PHYS 341C / Report 04 / Magnetic torque I">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/work.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="container" aria-label="Main">
+      <a class="site-title" href="../index.html">
+        <img src="../assets/carter-spreen.jpg" alt="Carter Spreen’s GitHub avatar" width="38" height="38">
+        Carter Spreen
+      </a>
+      <a href="../index.html#magnetic-torque-I">Projects</a>
+    </nav>
+  </header>
+  <main class="container notebook">
+    <p class="eyebrow">PHYS 341C / Report 04 / Notebook excerpts</p>
+    <h1>Magnetic torque I</h1>
+    <a class="inline" href="../labs/qlab/magnetic-torque-I.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+    <h2>Cue ball model</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># read setup and compute constants</span>
+setup = pd.read_csv(<span class="string">"data/magnetic-moment-setup.csv"</span>).iloc[0]
+mass = setup.ball_mass_g / 1000
+radius = setup.ball_diameter_m / 2
+I = 2/5 * mass * radius**2
+mu0 = 1.25663706127e-6
+field_per_amp = (4/5)**1.5 * mu0 * setup.turns_per_coil / setup.coil_radius_m
+
+<span class="comment"># print setup info</span>
+print(<span class="string">f"Moment of inertia = {</span>I<span class="string">:.3e} kg m²"</span>)
+print(<span class="string">f"Coil field per amp = {</span>1000*field_per_amp<span class="string">:.3f} mT/A"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Moment of inertia = 5.847e-05 kg m²
+Coil field per amp = 1.713 mT/A</pre>
+      </div>
+    </div>
+    <h2>Tilt and torque</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># plot torque diagram</span>
+plt.figure(figsize=(5, 4))
+plt.arrow(0, 0, 1.15, 0, width=0.005, head_width=0.06, color=<span class="string">"gray"</span>)
+plt.text(1.1, -0.12, <span class="string">"+x"</span>)
+plt.arrow(0, 0, 0, 1.25, width=0.018, color=<span class="string">"tab:blue"</span>)
+plt.text(-0.40, 1.22, <span class="string">"B (+z)"</span>)
+plt.arrow(0, 0, 0.4, 1.15, width=0.018, color=<span class="string">"tab:red"</span>)
+plt.text(0.52, 1.20, <span class="string">"μ, L"</span>)
+angle = np.linspace(0, np.arctan(0.4 / 1.15))
+plt.plot(0.55*np.sin(angle), 0.55*np.cos(angle), color=<span class="string">"black"</span>)
+plt.text(0.08, 0.63, <span class="string">"θ"</span>)
+plt.scatter(0, 0, marker=<span class="string">"$\\odot$"</span>, s=250, color=<span class="string">"black"</span>, zorder=3)
+plt.text(-0.5, -0.27, <span class="string">"Torque τ = μ × B (−y)"</span>)
+plt.axis(<span class="string">"scaled"</span>)
+plt.axis([-0.8, 1.35, -0.36, 1.55])
+plt.axis(<span class="string">"off"</span>)
+plt.title(<span class="string">"Torque on a tilted magnetic moment"</span>)
+plt.savefig(<span class="string">"plots/torque.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" id="plot" href="../assets/qlab/outputs/magnetic-torque-I-3.png" aria-label="Full size. Torque on a magnetic moment tilted at an angle θ to the applied field."><img src="../assets/qlab/outputs/magnetic-torque-I-3.png" alt="Torque on a magnetic moment tilted at an angle θ to the applied field." width="366" height="349" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Predicted periods</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># plot period model</span>
+moment = 0.40  <span class="comment"># assumed, A m²</span>
+B = field_per_amp * np.array([1, 3])  <span class="comment"># 1 to 3 A</span>
+slope = 4 * np.pi**2 * I / moment
+
+plt.plot(1/B, slope/B, label=<span class="string">f"y = {</span>slope<span class="string">:.5f} / B"</span>)
+plt.title(<span class="string">"Oscillation and precession at μ = 0.40 A m²"</span>)
+plt.xlabel(<span class="string">"Inverse field (1/T)"</span>)
+plt.ylabel(<span class="string">"T² or $T_s T_p$ (s²)"</span>)
+plt.legend()
+plt.grid()
+plt.savefig(<span class="string">"plots/period-model.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" href="../assets/qlab/outputs/magnetic-torque-I-5.png" aria-label="Full size. Oscillation period squared vs. inverse field."><img src="../assets/qlab/outputs/magnetic-torque-I-5.png" alt="Oscillation period squared vs. inverse field." width="578" height="454" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># Question 23. Precession</span>
+plt.plot(1/B, slope/B, label=<span class="string">f"$T_s T_p = {</span>slope<span class="string">:.5f}/B$"</span>)
+plt.title(<span class="string">"Precession model (assumed μ = 0.40 A m²)"</span>)
+plt.xlabel(<span class="string">"Inverse field $1/B$ (1/T)"</span>)
+plt.ylabel(<span class="string">"$T_s T_p$ (s²)"</span>)
+plt.legend()
+plt.grid()
+plt.savefig(<span class="string">"plots/precession-model.pdf"</span>, bbox_inches=<span class="string">"tight"</span>)
+plt.show()</code></pre>
+      <div class="output">
+        <a class="plot" href="../assets/qlab/outputs/magnetic-torque-I-6.png" aria-label="Full size. Spin period times precession period vs. inverse field."><img src="../assets/qlab/outputs/magnetic-torque-I-6.png" alt="Spin period times precession period vs. inverse field." width="578" height="454" loading="lazy"></a>
+      </div>
+    </div>
+    <h2>Spin flip</h2>
+    <div class="cell">
+      <pre tabindex="0" aria-label="Python code"><code><span class="comment"># compute precession frequency</span>
+field = 2 * field_per_amp
+spin = 0.16
+precession = slope / (field * spin)
+print(<span class="string">f"Field = {</span>1000*field<span class="string">:.2f} mT"</span>)
+print(<span class="string">f"Spin period = {</span>spin<span class="string">:.2f} s"</span>)
+print(<span class="string">f"Spin frequency = {</span>1/spin<span class="string">:.2f} Hz"</span>)
+print(<span class="string">f"Precession period = {</span>precession<span class="string">:.2f} s"</span>)
+print(<span class="string">f"Precession frequency = {</span>1/precession<span class="string">:.3f} Hz"</span>)</code></pre>
+      <div class="output">
+        <pre tabindex="0" aria-label="Saved output">Field = 3.43 mT
+Spin period = 0.16 s
+Spin frequency = 6.25 Hz
+Precession period = 10.53 s
+Precession frequency = 0.095 Hz</pre>
+      </div>
+    </div>
+    <div class="links">
+      <a class="button" href="../labs/qlab/magnetic-torque-I.pdf">Report (PDF) <span aria-hidden="true">→</span></a>
+      <a href="../index.html#magnetic-torque-I">Back to projects</a>
+    </div>
+  </main>
+  <footer class="site-footer container">
+    <span>© 2026 Carter Spreen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
