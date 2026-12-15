@@ -6,7 +6,20 @@
   const status = get("status");
   const file = get("file");
   const error = get("file-error");
+  const chart = get("knn");
+  const image = chart.querySelector("img");
+  const preview = { url: image.src, alt: image.alt };
   let worker;
+
+  function updateChart(data) {
+    if (image.src.startsWith("blob:")) URL.revokeObjectURL(image.src);
+    chart.hidden = Boolean(data.song && !data.svg);
+    get("chart-error").hidden = !chart.hidden;
+    image.alt = data.alt || preview.alt;
+    chart.href = image.src = data.svg
+      ? URL.createObjectURL(new Blob([data.svg], { type: "image/svg+xml" }))
+      : preview.url;
+  }
 
   function request(action) {
     player.disabled = true;
@@ -16,6 +29,7 @@
 
   function failed() {
     worker?.terminate();
+    updateChart({});
     player.hidden = song.hidden = true;
     get("launch").hidden = start.disabled = false;
     status.textContent = "Could not run the recommender. Try again.";
@@ -45,6 +59,7 @@
     }
     get("launch").hidden = true;
     player.hidden = false;
+    updateChart(data);
     song.hidden = get("ratings").hidden = !data.song;
     if (data.song) {
       song.querySelector("span").textContent = data.song + " · Spotify";
@@ -58,7 +73,7 @@
     start.disabled = true;
     status.textContent = "Loading Python…";
     try {
-      worker = new Worker("kcpr/worker.js");
+      worker = new Worker("kcpr/worker.js?v=2");
       worker.onerror = failed;
       worker.onmessage = receive;
       request({});

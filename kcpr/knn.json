@@ -1,0 +1,1094 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v6.json",
+  "background": "#101f46",
+  "padding": 0,
+  "width": 570,
+  "height": 368,
+  "style": "cell",
+  "data": [
+    {
+      "name": "session",
+      "format": {}
+    },
+    {
+      "name": "others"
+    },
+    {
+      "name": "neighbors",
+      "format": {}
+    },
+    {
+      "name": "legend",
+      "format": {}
+    }
+  ],
+  "marks": [
+    {
+      "name": "layer_0_marks",
+      "type": "symbol",
+      "style": [
+        "circle"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "opacity": {
+            "value": 0.7
+          },
+          "stroke": {
+            "value": "#627fc5"
+          },
+          "strokeOpacity": {
+            "value": 0.18
+          },
+          "size": {
+            "value": 1156
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "x": {
+            "value": 146
+          },
+          "y": {
+            "value": 190
+          },
+          "shape": {
+            "value": "circle"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_1_marks",
+      "type": "symbol",
+      "style": [
+        "circle"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "opacity": {
+            "value": 0.7
+          },
+          "stroke": {
+            "value": "#627fc5"
+          },
+          "strokeOpacity": {
+            "value": 0.42
+          },
+          "size": {
+            "value": 4624
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "x": {
+            "value": 146
+          },
+          "y": {
+            "value": 190
+          },
+          "shape": {
+            "value": "circle"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_2_marks",
+      "type": "symbol",
+      "style": [
+        "circle"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "opacity": {
+            "value": 0.7
+          },
+          "stroke": {
+            "value": "#627fc5"
+          },
+          "strokeOpacity": {
+            "value": 0.18
+          },
+          "size": {
+            "value": 10404
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "x": {
+            "value": 146
+          },
+          "y": {
+            "value": 190
+          },
+          "shape": {
+            "value": "circle"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_3_marks",
+      "type": "symbol",
+      "style": [
+        "circle"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "opacity": {
+            "value": 0.7
+          },
+          "stroke": {
+            "value": "#627fc5"
+          },
+          "strokeOpacity": {
+            "value": 0.42
+          },
+          "size": {
+            "value": 18496
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "x": {
+            "value": 146
+          },
+          "y": {
+            "value": 190
+          },
+          "shape": {
+            "value": "circle"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_4_marks",
+      "type": "symbol",
+      "style": [
+        "circle"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "opacity": {
+            "value": 0.7
+          },
+          "stroke": {
+            "value": "#627fc5"
+          },
+          "strokeOpacity": {
+            "value": 0.18
+          },
+          "size": {
+            "value": 28900
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "x": {
+            "value": 146
+          },
+          "y": {
+            "value": 190
+          },
+          "shape": {
+            "value": "circle"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_5_marks",
+      "type": "symbol",
+      "style": [
+        "circle"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "opacity": {
+            "value": 0.7
+          },
+          "stroke": {
+            "value": "#627fc5"
+          },
+          "strokeOpacity": {
+            "value": 0.42
+          },
+          "size": {
+            "value": 41616
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "x": {
+            "value": 146
+          },
+          "y": {
+            "value": 190
+          },
+          "shape": {
+            "value": "circle"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_6_marks",
+      "type": "symbol",
+      "style": [
+        "circle"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "opacity": {
+            "value": 0.7
+          },
+          "stroke": {
+            "value": "#627fc5"
+          },
+          "strokeOpacity": {
+            "value": 0.18
+          },
+          "size": {
+            "value": 56644
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "x": {
+            "value": 146
+          },
+          "y": {
+            "value": 190
+          },
+          "shape": {
+            "value": "circle"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_7_marks",
+      "type": "symbol",
+      "style": [
+        "circle"
+      ],
+      "from": {
+        "data": "others"
+      },
+      "encode": {
+        "update": {
+          "opacity": {
+            "value": 1
+          },
+          "fillOpacity": {
+            "value": 0.7
+          },
+          "size": {
+            "value": 54.760000000000005
+          },
+          "fill": {
+            "field": "color"
+          },
+          "x": {
+            "field": "x"
+          },
+          "y": {
+            "field": "y"
+          },
+          "shape": {
+            "value": "circle"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_8_marks",
+      "type": "rule",
+      "style": [
+        "rule"
+      ],
+      "from": {
+        "data": "neighbors"
+      },
+      "encode": {
+        "update": {
+          "strokeWidth": {
+            "value": 1.8
+          },
+          "stroke": {
+            "field": "color"
+          },
+          "x": {
+            "field": "x"
+          },
+          "x2": {
+            "value": 146
+          },
+          "y": {
+            "field": "y"
+          },
+          "y2": {
+            "value": 190
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_9_marks",
+      "type": "symbol",
+      "style": [
+        "circle"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "opacity": {
+            "value": 1
+          },
+          "size": {
+            "value": 324
+          },
+          "fill": {
+            "value": "#f7faff"
+          },
+          "x": {
+            "value": 146
+          },
+          "y": {
+            "value": 190
+          },
+          "shape": {
+            "value": "circle"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_10_marks",
+      "type": "symbol",
+      "style": [
+        "circle"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "opacity": {
+            "value": 1
+          },
+          "size": {
+            "value": 36
+          },
+          "fill": {
+            "value": "#101f46"
+          },
+          "x": {
+            "value": 146
+          },
+          "y": {
+            "value": 190
+          },
+          "shape": {
+            "value": "circle"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_11_marks",
+      "type": "text",
+      "style": [
+        "text"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "limit": {
+            "value": 380
+          },
+          "font": {
+            "value": "Liberation Sans, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 23
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#f7faff"
+          },
+          "x": {
+            "value": 22
+          },
+          "y": {
+            "value": 24
+          },
+          "text": {
+            "signal": "isValid(datum[\"title\"]) ? datum[\"title\"] : \"\"+datum[\"title\"]"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_12_marks",
+      "type": "text",
+      "style": [
+        "text"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "limit": {
+            "value": 380
+          },
+          "font": {
+            "value": "Liberation Sans, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 17
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#b8c8ed"
+          },
+          "x": {
+            "value": 22
+          },
+          "y": {
+            "value": 49
+          },
+          "text": {
+            "signal": "isValid(datum[\"artist\"]) ? datum[\"artist\"] : \"\"+datum[\"artist\"]"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_13_marks",
+      "type": "text",
+      "style": [
+        "text"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Liberation Sans, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#b8c8ed"
+          },
+          "x": {
+            "value": 548
+          },
+          "y": {
+            "value": 25
+          },
+          "text": {
+            "signal": "isValid(datum[\"count\"]) ? datum[\"count\"] : \"\"+datum[\"count\"]"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_14_marks",
+      "type": "text",
+      "style": [
+        "text"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Liberation Sans, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 17
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#f7faff"
+          },
+          "x": {
+            "value": 294
+          },
+          "y": {
+            "value": 81
+          },
+          "text": {
+            "signal": "isValid(datum[\"heading\"]) ? datum[\"heading\"] : \"\"+datum[\"heading\"]"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_15_marks",
+      "type": "text",
+      "style": [
+        "text"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "value": "Distance"
+          },
+          "font": {
+            "value": "Liberation Sans, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 15
+          },
+          "fill": {
+            "value": "#b8c8ed"
+          },
+          "x": {
+            "value": 548
+          },
+          "y": {
+            "value": 81
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_16_marks",
+      "type": "rule",
+      "style": [
+        "rule"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "stroke": {
+            "value": "#415780"
+          },
+          "x": {
+            "value": 294
+          },
+          "x2": {
+            "value": 548
+          },
+          "y": {
+            "value": 100
+          },
+          "y2": {
+            "value": 100
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_17_marks",
+      "type": "text",
+      "style": [
+        "text"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Liberation Sans, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#b8c8ed"
+          },
+          "x": {
+            "value": 294
+          },
+          "y": {
+            "value": 125
+          },
+          "text": {
+            "signal": "isValid(datum[\"prompt\"]) ? datum[\"prompt\"] : \"\"+datum[\"prompt\"]"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_18_marks",
+      "type": "text",
+      "style": [
+        "text"
+      ],
+      "from": {
+        "data": "neighbors"
+      },
+      "encode": {
+        "update": {
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "limit": {
+            "value": 160
+          },
+          "font": {
+            "value": "Liberation Sans, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 17
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#f7faff"
+          },
+          "x": {
+            "value": 329
+          },
+          "y": {
+            "field": "row"
+          },
+          "text": {
+            "signal": "isValid(datum[\"title\"]) ? datum[\"title\"] : \"\"+datum[\"title\"]"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_19_marks",
+      "type": "text",
+      "style": [
+        "text"
+      ],
+      "from": {
+        "data": "neighbors"
+      },
+      "encode": {
+        "update": {
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "monospace"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#b8c8ed"
+          },
+          "x": {
+            "value": 548
+          },
+          "y": {
+            "field": "row"
+          },
+          "text": {
+            "signal": "isValid(datum[\"distance\"]) ? datum[\"distance\"] : \"\"+datum[\"distance\"]"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_20_marks",
+      "type": "symbol",
+      "style": [
+        "circle"
+      ],
+      "from": {
+        "data": "neighbors"
+      },
+      "encode": {
+        "update": {
+          "opacity": {
+            "value": 1
+          },
+          "stroke": {
+            "value": "#101f46"
+          },
+          "strokeWidth": {
+            "value": 2
+          },
+          "size": {
+            "value": 529
+          },
+          "fill": {
+            "field": "color"
+          },
+          "x": {
+            "field": "x"
+          },
+          "y": {
+            "field": "y"
+          },
+          "shape": {
+            "value": "circle"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_21_marks",
+      "type": "text",
+      "style": [
+        "text"
+      ],
+      "from": {
+        "data": "neighbors"
+      },
+      "encode": {
+        "update": {
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Liberation Sans, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#101f46"
+          },
+          "x": {
+            "field": "x"
+          },
+          "y": {
+            "field": "y"
+          },
+          "text": {
+            "signal": "isValid(datum[\"rank\"]) ? datum[\"rank\"] : \"\"+datum[\"rank\"]"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_22_marks",
+      "type": "symbol",
+      "style": [
+        "circle"
+      ],
+      "from": {
+        "data": "neighbors"
+      },
+      "encode": {
+        "update": {
+          "opacity": {
+            "value": 1
+          },
+          "stroke": {
+            "value": "#101f46"
+          },
+          "strokeWidth": {
+            "value": 2
+          },
+          "size": {
+            "value": 529
+          },
+          "fill": {
+            "field": "color"
+          },
+          "x": {
+            "value": 306
+          },
+          "y": {
+            "field": "row"
+          },
+          "shape": {
+            "value": "circle"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_23_marks",
+      "type": "text",
+      "style": [
+        "text"
+      ],
+      "from": {
+        "data": "neighbors"
+      },
+      "encode": {
+        "update": {
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Liberation Sans, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#101f46"
+          },
+          "x": {
+            "value": 306
+          },
+          "y": {
+            "field": "row"
+          },
+          "text": {
+            "signal": "isValid(datum[\"rank\"]) ? datum[\"rank\"] : \"\"+datum[\"rank\"]"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_24_marks",
+      "type": "rule",
+      "style": [
+        "rule"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "stroke": {
+            "value": "#415780"
+          },
+          "x": {
+            "value": 22
+          },
+          "x2": {
+            "value": 548
+          },
+          "y": {
+            "value": 320
+          },
+          "y2": {
+            "value": 320
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_25_marks",
+      "type": "text",
+      "style": [
+        "text"
+      ],
+      "from": {
+        "data": "session"
+      },
+      "encode": {
+        "update": {
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "value": "KNN vote"
+          },
+          "font": {
+            "value": "Liberation Sans, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#b8c8ed"
+          },
+          "x": {
+            "value": 22
+          },
+          "y": {
+            "value": 344
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_26_marks",
+      "type": "symbol",
+      "style": [
+        "circle"
+      ],
+      "from": {
+        "data": "legend"
+      },
+      "encode": {
+        "update": {
+          "opacity": {
+            "value": 1
+          },
+          "size": {
+            "value": 100
+          },
+          "fill": {
+            "field": "color"
+          },
+          "x": {
+            "field": "x"
+          },
+          "y": {
+            "value": 344
+          },
+          "shape": {
+            "value": "circle"
+          }
+        }
+      }
+    },
+    {
+      "name": "layer_27_marks",
+      "type": "text",
+      "style": [
+        "text"
+      ],
+      "from": {
+        "data": "legend"
+      },
+      "encode": {
+        "update": {
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "dx": {
+            "value": 14
+          },
+          "font": {
+            "value": "Liberation Sans, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "field": "color"
+          },
+          "x": {
+            "field": "x"
+          },
+          "y": {
+            "value": 344
+          },
+          "text": {
+            "signal": "isValid(datum[\"label\"]) ? datum[\"label\"] : \"\"+datum[\"label\"]"
+          }
+        }
+      }
+    }
+  ],
+  "config": {
+    "aria": false
+  }
+}

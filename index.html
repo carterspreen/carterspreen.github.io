@@ -7,7 +7,7 @@
   <meta name="description" content="Computer Engineering + Physics student at Cal Poly SLO">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css?v=4">
-  <script src="kcpr/player.js" defer></script>
+  <script src="kcpr/player.js?v=2" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -94,9 +94,12 @@
         </div>
       </article>
       <article class="highlight" id="kcpr">
-        <a class="cover" href="assets/kcpr-knn.svg">
-          <img class="record" src="assets/kcpr-knn.svg" width="570" height="368" loading="lazy" alt="Distance from Lucy Dacus’s Lost Time to 100 rated songs. The five nearest predict 38.2% Like, 24.5% Neutral and 37.3% Dislike.">
-        </a>
+        <div>
+          <a class="cover" id="knn" href="assets/kcpr-knn.svg?v=2" target="_blank" rel="noopener">
+            <img class="record" src="assets/kcpr-knn.svg?v=2" width="570" height="368" loading="lazy" alt="Example from 100 rated songs. The five nearest to Lucy Dacus’s Lost Time vote 38.2% Like, 24.5% Neutral and 37.3% Dislike.">
+          </a>
+          <p id="chart-error" hidden>Chart unavailable.</p>
+        </div>
         <div class="description">
           <p class="eyebrow">DATA 3301 / Final project</p>
           <h3>KCPR Song Recommender</h3>
